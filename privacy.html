@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy — ThreadMint</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #059669;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #34d399;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 36px 16px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 36px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    .date {
+      margin: 0 0 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 24px 0 8px;
+      font-size: 18px;
+    }
+    p, li {
+      font-size: 15px;
+      color: var(--text);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">ThreadMint Browser Extension</div>
+    <h1>Privacy Policy</h1>
+    <p class="date">Effective Date: November 27, 2026</p>
+
+    <p>
+      ThreadMint ("we", "our", or "the extension") is built with a strict local-first architecture.
+      Your AI conversations belong solely to you.
+    </p>
+
+    <h2>1. Data Processing &amp; Storage</h2>
+    <ul>
+      <li><strong>100% Local Conversation Processing:</strong> ThreadMint reads the active conversation from supported AI chat pages (ChatGPT, Google Gemini, Claude, DeepSeek) solely in your browser memory when you open the side panel or trigger Refresh/Export.</li>
+      <li><strong>Zero Cloud Uploads:</strong> We do not operate any backend server that receives, logs, analyzes, or stores your prompts, AI responses, images, or exported files.</li>
+      <li><strong>Local Vault Storage:</strong> Conversations and tags you save to the Vault, along with language and redaction preferences, are stored locally in your browser using <code>chrome.storage.local</code> and never leave your device unless you export a file yourself.</li>
+    </ul>
+
+    <h2>2. Optional One-Time Pro License Verification</h2>
+    <ul>
+      <li>If you purchase a ThreadMint Pro license key and click <strong>Activate</strong>, ThreadMint sends only the license key you entered and the Gumroad product identifier to Gumroad's official verification endpoint (<code>https://api.gumroad.com/v2/licenses/verify</code>) solely to confirm validity.</li>
+      <li>ThreadMint never collects payment card numbers, billing addresses, personal emails, or browsing history.</li>
+    </ul>
+
+    <h2>3. Permissions Usage</h2>
+    <ul>
+      <li><code>sidePanel</code>: Displays the live outline, tag manager, and export interface alongside your active AI chat.</li>
+      <li><code>storage</code>: Persists local user preferences and locally saved Vault conversations on your device.</li>
+      <li><code>tabs</code> &amp; <code>scripting</code>: Detects supported AI chat domains and extracts conversation messages from the active tab when requested.</li>
+      <li>Host permissions limited strictly to <code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>gemini.google.com</code>, <code>claude.ai</code>, <code>chat.deepseek.com</code> (for local chat reading), and <code>api.gumroad.com</code> (for user-initiated license verification only).</li>
+    </ul>
+
+    <h2>4. Third-Party Data Sharing</h2>
+    <p>We do not sell, rent, or transfer user data to third parties or data brokers.</p>
+
+    <h2>5. Contact</h2>
+    <p>For privacy questions or support, please contact the developer via the support email listed on the Chrome Web Store / Microsoft Edge Add-ons store listing.</p>
+  </main>
+</body>
+</html>
