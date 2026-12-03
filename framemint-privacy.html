@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy — FrameMint</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #059669;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #11192c;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #25334e;
+        --accent: #34d399;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 36px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    h1 { margin-top: 0; font-size: 1.9rem; }
+    h2 { margin-top: 1.8rem; font-size: 1.2rem; color: var(--accent); }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--border);
+      font-size: 0.9em;
+    }
+    li { margin-bottom: 0.45rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — FrameMint</h1>
+    <p class="meta"><strong>Effective Date:</strong> 2026-12-03 &nbsp;|&nbsp; <strong>Publisher:</strong> ThreadMint Studio</p>
+
+    <p>FrameMint is a 100% local-first browser extension designed for taking timestamped notes and frame screenshots from HTML5 videos directly on your device.</p>
+
+    <h2>1. Data Stored Locally Only</h2>
+    <p>All notebooks, timestamp notes, tags, captured frame images, and user preferences are stored exclusively on your device inside browser <code>chrome.storage.local</code>.</p>
+
+    <h2>2. Zero Tracking, Cloud Upload, or Analytics</h2>
+    <ul>
+      <li>FrameMint does <strong>not</strong> upload video frames, subtitles, or personal notes to any external server.</li>
+      <li>FrameMint does <strong>not</strong> require account creation or sign-in.</li>
+      <li>FrameMint does <strong>not</strong> contain telemetry, advertising SDKs, or behavioral analytics.</li>
+    </ul>
+
+    <h2>3. Optional License Verification</h2>
+    <p>If you choose to purchase a lifetime Pro key via Gumroad and click <strong>Activate</strong>, FrameMint sends only the license key you entered to <code>https://api.gumroad.com/v2/licenses/verify</code> over HTTPS to verify purchase validity. No notes, URLs, or screenshots are transmitted.</p>
+
+    <h2>4. Permissions</h2>
+    <ul>
+      <li><code>sidePanel</code>: Displays your video note workspace alongside the active video tab.</li>
+      <li><code>storage</code>: Saves your notebooks and settings locally on your device.</li>
+      <li><code>tabs</code> &amp; <code>scripting</code>: Detects the active video title/URL and bridges HTML5 <code>&lt;video&gt;</code> seek/screenshot controls on supported video pages.</li>
+      <li>Optional site access (<code>optional_host_permissions</code>): Requested only if you click <strong>Enable on this site</strong> for a custom lecture or university video portal.</li>
+    </ul>
+  </main>
+</body>
+</html>
