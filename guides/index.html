@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>ThreadMint Guides — Export AI Chats to Obsidian, Markdown, PDF &amp; Offline HTML</title>
+  <meta name="description" content="Practical tutorials for exporting ChatGPT, DeepSeek, Claude, and Google Gemini conversations locally to Obsidian, Vector PDF, 2x PNG, and offline HTML readers.">
+  <link rel="canonical" href="https://yowyow132.github.io/threadmint-pro/guides/">
+  <link rel="icon" href="../assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .hub-main { padding: 52px 0 84px; }
+    .hub-wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    .hub-head h1 { font-size: clamp(1.85rem, 3.2vw, 2.4rem); margin: 10px 0 12px; }
+    .hub-head p { color: var(--sub); line-height: 1.7; max-width: 680px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 32px; }
+    .hub-card { display: block; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); text-decoration: none; color: inherit; transition: border-color .15s ease, transform .15s ease; }
+    .hub-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .hub-badge { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .hub-card h2 { font-size: 1.12rem; line-height: 1.4; margin: 0 0 8px; }
+    .hub-card p { font-size: 0.94rem; line-height: 1.6; color: var(--sub); margin: 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-128.png" alt="ThreadMint logo" width="32" height="32" class="brand-logo">
+        <span class="brand-name">ThreadMint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Install on Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <div class="hub-wrap">
+      <header class="hub-head">
+        <div class="kicker">TRILINGUAL WORKFLOWS · EN / 繁中 / 日本語</div>
+        <h1>ThreadMint Guides &amp; Export Workflows</h1>
+        <p>Step-by-step local export workflows for ChatGPT, DeepSeek, Claude, and Google Gemini across Obsidian, Vector PDF, auto-redacted screenshots, and offline HTML readers.</p>
+      </header>
+      <div class="hub-grid">
+      <a class="hub-card" href="./export-deepseek-to-obsidian.html">
+        <span class="hub-badge">EN · OBSIDIAN INTEGRATION</span>
+        <h2>How to Export DeepSeek Chats to Obsidian with Clean Markdown and YAML</h2>
+        <p>Export DeepSeek, ChatGPT, and Claude chats directly into Obsidian. Keep LaTeX math, code fences, and tables clean with local Markdown and YAML frontmatter.</p>
+      </a>
+      <a class="hub-card" href="./export-chatgpt-pdf-math-latex.html">
+        <span class="hub-badge">EN · PDF &amp; DOCUMENT EXPORT</span>
+        <h2>Export ChatGPT to Vector PDF Without Broken LaTeX Math or Page Cuts</h2>
+        <p>Export ChatGPT, Claude, and DeepSeek threads to clean vector PDF. Preserve LaTeX math equations, prevent awkward page breaks, and keep code blocks readable.</p>
+      </a>
+      <a class="hub-card" href="./redact-api-keys-chatgpt-claude-screenshots.html">
+        <span class="hub-badge">EN · PRIVACY &amp; SECURITY</span>
+        <h2>How to Auto-Redact API Keys, Emails, and Paths Before Sharing AI Chats</h2>
+        <p>Auto-redact API keys, tokens, emails, phone numbers, and local file paths from AI chats before sharing. 100% local browser regex prevents data leaks safely.</p>
+      </a>
+      <a class="hub-card" href="./save-ai-rp-story-offline-zh.html">
+        <span class="hub-badge">繁中 · AI RP 故事備份指南</span>
+        <h2>DeepSeek 與 ChatGPT 長篇 RP 故事對話如何存成手機離線 HTML 閱讀檔</h2>
+        <p>長篇 AI 角色扮演或小說共創對話常面臨瀏覽器卡頓與備份難題。本文說明如何使用 ThreadMint 的 Load All 完整載入歷史紀錄，透過 Cherry-Pick 剔除重骰與無效對話，並切換至 RP 故事模式自訂角色名稱與保留插圖，一鍵匯出為適合手機離線瀏覽的單檔 HTML 閱讀器或純淨 Markdown。</p>
+      </a>
+      <a class="hub-card" href="./chatgpt-gemini-obsidian-export-zh.html">
+        <span class="hub-badge">繁中 · OBSIDIAN 知識管理與隱私</span>
+        <h2>ChatGPT、Gemini 與 Claude 長對話一鍵目錄跳轉與匯出 Obsidian 筆記指南</h2>
+        <p>進行深度研究或除錯超過 40 輪對話時，難以在冗長網頁中定位資訊。本文介紹如何使用 ThreadMint 側邊欄目錄秒速跳轉各輪提問，於瀏覽器本機自動遮蔽 API Key 與個人帳號，並將完整問答免費匯出為純淨 Markdown，或透過 Pro 版產生包含 YAML Frontmatter 與自訂標籤的 Obsidian 筆記。</p>
+      </a>
+      <a class="hub-card" href="./chatgpt-deepseek-export-obsidian-ja.html">
+        <span class="hub-badge">日本語 · OBSIDIAN &amp; PDF 書き出しガイド</span>
+        <h2>ChatGPT・DeepSeek・Claudeの長文対話をObsidianとPDFへ保存する完全ガイド</h2>
+        <p>ChatGPT、DeepSeek、Claudeの長文チャットをObsidianやPDFへ保存する方法を解説。ThreadMintはサイドバー目次での即座移動や数式対応Markdownの無料書き出しに対応。Pro版ではAPIキーのローカル自動マスキング、YAML付きObsidian出力、オフラインHTML保存が可能です。</p>
+      </a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

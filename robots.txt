@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yowyow132.github.io/threadmint-pro/sitemap.xml

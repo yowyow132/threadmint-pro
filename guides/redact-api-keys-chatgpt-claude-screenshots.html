@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>How to Auto-Redact API Keys, Emails &amp; Paths Before Sharing AI Chats | ThreadMint</title>
+  <meta name="description" content="Auto-redact API keys, tokens, emails, phone numbers, and local file paths from AI chats before sharing. 100% local browser regex prevents data leaks safely.">
+  <link rel="canonical" href="https://yowyow132.github.io/threadmint-pro/guides/redact-api-keys-chatgpt-claude-screenshots.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Auto-Redact API Keys, Emails, and Paths Before Sharing AI Chats">
+  <meta property="og:description" content="Auto-redact API keys, tokens, emails, phone numbers, and local file paths from AI chats before sharing. 100% local browser regex prevents data leaks safely.">
+  <meta property="og:url" content="https://yowyow132.github.io/threadmint-pro/guides/redact-api-keys-chatgpt-claude-screenshots.html">
+  <meta property="og:image" content="https://yowyow132.github.io/threadmint-pro/assets/shot-light.png">
+  <link rel="icon" href="../assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .guide-main { padding: 48px 0 80px; }
+    .guide-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .guide-crumb { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.92rem; color: var(--sub); margin-bottom: 18px; }
+    .guide-crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .guide-hero { margin-bottom: 32px; }
+    .guide-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.22; margin: 10px 0 14px; }
+    .guide-lead { font-size: 1.08rem; line-height: 1.7; color: var(--sub); }
+    .guide-shot { margin: 28px 0 36px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .guide-shot img { display: block; width: 100%; height: auto; }
+    .guide-section { margin: 34px 0; }
+    .guide-section h2 { font-size: 1.38rem; margin: 0 0 12px; line-height: 1.35; }
+    .guide-section p { line-height: 1.75; color: var(--ink); margin: 0 0 12px; }
+    .guide-section ul, .guide-steps { padding-left: 22px; line-height: 1.75; margin: 10px 0 0; }
+    .guide-section li, .guide-steps li { margin-bottom: 8px; }
+    .guide-cta { margin: 40px 0; padding: 26px; border: 1px solid var(--accent); border-radius: 16px; background: var(--surface); }
+    .guide-cta h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    .guide-cta p { margin: 0 0 18px; line-height: 1.65; color: var(--sub); }
+    .guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .faq-grid { display: grid; gap: 14px; margin-top: 14px; }
+    .faq-item { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; line-height: 1.65; color: var(--sub); }
+    .related-list { padding-left: 20px; line-height: 1.8; }
+    .related-list a { color: var(--accent); text-decoration: none; }
+    .related-list a:hover { text-decoration: underline; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What specific secret formats does the Auto-Redact feature detect?", "acceptedAnswer": {"@type": "Answer", "text": "Auto-Redact identifies common API keys (such as OpenAI and Gemini tokens), generic bearer tokens, email addresses, phone numbers, and local filesystem paths starting with C:\\Users\\ or /Users/."}}, {"@type": "Question", "name": "Will redaction corrupt screenshots or images inside my conversation?", "acceptedAnswer": {"@type": "Answer", "text": "No. The redaction regex specifically bypasses base64 data URIs and image payloads, preserving all embedded visual assets while sanitizing text content."}}, {"@type": "Question", "name": "Does ThreadMint require an internet connection or account to redact secrets?", "acceptedAnswer": {"@type": "Answer", "text": "No. ThreadMint operates 100% locally in your browser. All regex parsing and file generation happen in client-side memory without user accounts, analytics tracking, or server calls."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ThreadMint", "operatingSystem": "Chrome, Edge", "applicationCategory": "ProductivityApplication", "url": "https://yowyow132.github.io/threadmint-pro/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-128.png" alt="ThreadMint logo" width="32" height="32" class="brand-logo">
+        <span class="brand-name">ThreadMint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">ThreadMint Home</a>
+        <a href="./index.html">All Guides</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Install Free on Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-main">
+    <article class="guide-wrap">
+      <div class="guide-crumb">
+        <a href="../index.html">ThreadMint Home</a>
+        <span>/</span>
+        <a href="./index.html">All Guides</a>
+      </div>
+
+      <header class="guide-hero">
+        <div class="kicker">PRIVACY &amp; SECURITY</div>
+        <h1>How to Auto-Redact API Keys, Emails, and Paths Before Sharing AI Chats</h1>
+        <p class="guide-lead">Sharing coding prompts or technical troubleshooting sessions frequently exposes secret API tokens, private email addresses, and personal filesystem directories. ThreadMint detects and masks sensitive credentials locally in your browser before you export to Markdown, PDF, HTML, or shareable images. This safeguards private credentials without requiring manual search-and-replace editing.</p>
+      </header>
+
+      <div class="guide-shot">
+        <img src="../assets/shot-light.png" alt="Mint Studio Editorial Light preview showing auto-redacted API keys, emails, and user paths" width="1280" height="800" loading="eager">
+      </div>
+
+        <section class="guide-section">
+          <h2>The Hidden Security Risks of Sharing AI Chat Logs</h2>
+          <p>Developers routinely paste stack traces, terminal outputs, and API initialization scripts into ChatGPT, Claude, and DeepSeek to resolve errors quickly. These snippets often contain live authentication tokens, corporate email addresses, and local system paths containing usernames such as C:\Users\username or /Users/username.</p>
+          <p>When these threads are later shared with teammates, posted on public issue trackers, or stored in shared knowledge bases, private keys and environment details become visible. Manually scanning thousands of words across dozens of prompt turns is unreliable and prone to human oversight.</p>
+          <ul>
+            <li>OpenAI, Gemini, Anthropic, and GitHub authentication tokens embedded in debugging scripts.</li>
+            <li>Local operating system file paths that expose private usernames and sensitive folder structures.</li>
+            <li>Personal contact details including email addresses and phone numbers nested inside prompt text.</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>Local Pattern Matching and Safe Redaction Logic</h2>
+          <p>ThreadMint Pro includes an Auto-Redact engine that evaluates chat contents using precise regular expressions executed entirely on your client machine. The pattern engine specifically identifies high-entropy API keys, OAuth tokens, email patterns, phone numbers, and Windows or Unix home directory paths.</p>
+          <p>Importantly, the redaction algorithm distinguishes between actual secret strings and binary media assets. Encoded base64 image data strings remain untouched, ensuring that captured diagrams, UI screenshots, and diagrams remain fully visible and render correctly in exported documents.</p>
+          <ul>
+            <li>Replaces sensitive credentials and paths with clear placeholder tokens such as [REDACTED_API_KEY] or [REDACTED_PATH].</li>
+            <li>Performs all matching in local memory using JavaScript regex without sending text to external privacy proxies.</li>
+            <li>Safely ignores base64 image strings and SVG markup to prevent corrupting visual elements during redaction.</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>Sharing Sanitized Snippets with 2x PNG Cards and Pro Exports</h2>
+          <p>Once sensitive strings are masked, ThreadMint lets you choose the ideal export format for distribution. For social platforms, technical blogs, or Slack messages, the 2x PNG share card generator creates crisp, high-resolution graphic cards with typography optimized for rapid scanning.</p>
+          <p>For comprehensive archiving, the same redaction layer applies to Obsidian Markdown, Vector Print PDF, single-file Offline HTML, and clean TXT e-books. You can also cherry-pick specific turns so that internal troubleshooting context is excluded from the final deliverable entirely.</p>
+          <ul>
+            <li>Export high-density 2x PNG cards featuring clean syntax highlighting and sanitized code blocks.</li>
+            <li>Apply identical redaction filters across all document exports including Markdown, PDF, and HTML.</li>
+            <li>Combine auto-redaction with turn cherry-picking to completely isolate relevant technical solutions.</li>
+          </ul>
+        </section>
+
+      <section class="guide-section">
+        <h2>Step-by-step workflow</h2>
+        <ol class="guide-steps">
+          <li>Open your technical conversation in ChatGPT, Claude, Gemini, or DeepSeek and press Alt+Shift+M.</li>
+          <li>Toggle the Auto-Redact feature in the ThreadMint side panel or inside Mint Studio to mask secrets instantly.</li>
+          <li>Inspect the highlighted preview to verify that API keys, emails, and user paths are safely replaced with redaction markers.</li>
+          <li>Select your preferred output format, such as 2x PNG share cards, Obsidian Markdown, or Vector PDF, to download your sanitized file.</li>
+        </ol>
+      </section>
+
+      <aside class="guide-cta">
+        <h2>Try ThreadMint 100% locally in your browser</h2>
+        <p>Unlimited single-thread Markdown copy &amp; export is free forever. Unlock Cherry-Pick, Auto-Redact, Offline HTML Reader, Vector PDF, 2x PNG cards, and Obsidian YAML Vault for a one-time $5.99.</p>
+        <div class="guide-cta-actions">
+          <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Install Free on Chrome</a>
+          <a class="btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/jfdoinpgbmafildfemhmjcehobkcnnal" target="_blank" rel="noopener noreferrer">Install Free on Edge</a>
+          <a class="btn-ghost" href="https://yowtow.gumroad.com/l/threadmint-pro" target="_blank" rel="noopener noreferrer">Get Pro Lifetime ($5.99)</a>
+        </div>
+      </aside>
+
+      <section class="guide-section">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>What specific secret formats does the Auto-Redact feature detect?</h3>
+            <p>Auto-Redact identifies common API keys (such as OpenAI and Gemini tokens), generic bearer tokens, email addresses, phone numbers, and local filesystem paths starting with C:\Users\ or /Users/.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Will redaction corrupt screenshots or images inside my conversation?</h3>
+            <p>No. The redaction regex specifically bypasses base64 data URIs and image payloads, preserving all embedded visual assets while sanitizing text content.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does ThreadMint require an internet connection or account to redact secrets?</h3>
+            <p>No. ThreadMint operates 100% locally in your browser. All regex parsing and file generation happen in client-side memory without user accounts, analytics tracking, or server calls.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>More guides</h2>
+        <ul class="related-list">
+          <li><a href="./export-deepseek-to-obsidian.html">How to Export DeepSeek Chats to Obsidian with Clean Markdown and YAML</a></li>
+          <li><a href="./export-chatgpt-pdf-math-latex.html">Export ChatGPT to Vector PDF Without Broken LaTeX Math or Page Cuts</a></li>
+          <li><a href="./save-ai-rp-story-offline-zh.html">DeepSeek 與 ChatGPT 長篇 RP 故事對話如何存成手機離線 HTML 閱讀檔</a></li>
+          <li><a href="./chatgpt-gemini-obsidian-export-zh.html">ChatGPT、Gemini 與 Claude 長對話一鍵目錄跳轉與匯出 Obsidian 筆記指南</a></li>
+          <li><a href="./chatgpt-deepseek-export-obsidian-ja.html">ChatGPT・DeepSeek・Claudeの長文対話をObsidianとPDFへ保存する完全ガイド</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>How to Export DeepSeek Chats to Obsidian Locally (Free Markdown + YAML) | ThreadMint</title>
+  <meta name="description" content="Export DeepSeek, ChatGPT, and Claude chats directly into Obsidian. Keep LaTeX math, code fences, and tables clean with local Markdown and YAML frontmatter.">
+  <link rel="canonical" href="https://yowyow132.github.io/threadmint-pro/guides/export-deepseek-to-obsidian.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Export DeepSeek Chats to Obsidian with Clean Markdown and YAML">
+  <meta property="og:description" content="Export DeepSeek, ChatGPT, and Claude chats directly into Obsidian. Keep LaTeX math, code fences, and tables clean with local Markdown and YAML frontmatter.">
+  <meta property="og:url" content="https://yowyow132.github.io/threadmint-pro/guides/export-deepseek-to-obsidian.html">
+  <meta property="og:image" content="https://yowyow132.github.io/threadmint-pro/assets/shot-outline.png">
+  <link rel="icon" href="../assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .guide-main { padding: 48px 0 80px; }
+    .guide-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .guide-crumb { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.92rem; color: var(--sub); margin-bottom: 18px; }
+    .guide-crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .guide-hero { margin-bottom: 32px; }
+    .guide-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.22; margin: 10px 0 14px; }
+    .guide-lead { font-size: 1.08rem; line-height: 1.7; color: var(--sub); }
+    .guide-shot { margin: 28px 0 36px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .guide-shot img { display: block; width: 100%; height: auto; }
+    .guide-section { margin: 34px 0; }
+    .guide-section h2 { font-size: 1.38rem; margin: 0 0 12px; line-height: 1.35; }
+    .guide-section p { line-height: 1.75; color: var(--ink); margin: 0 0 12px; }
+    .guide-section ul, .guide-steps { padding-left: 22px; line-height: 1.75; margin: 10px 0 0; }
+    .guide-section li, .guide-steps li { margin-bottom: 8px; }
+    .guide-cta { margin: 40px 0; padding: 26px; border: 1px solid var(--accent); border-radius: 16px; background: var(--surface); }
+    .guide-cta h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    .guide-cta p { margin: 0 0 18px; line-height: 1.65; color: var(--sub); }
+    .guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .faq-grid { display: grid; gap: 14px; margin-top: 14px; }
+    .faq-item { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; line-height: 1.65; color: var(--sub); }
+    .related-list { padding-left: 20px; line-height: 1.8; }
+    .related-list a { color: var(--accent); text-decoration: none; }
+    .related-list a:hover { text-decoration: underline; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does ThreadMint upload my DeepSeek conversation data to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. ThreadMint operates entirely within your browser runtime. Parsing, LaTeX formatting, redaction, and Markdown generation occur 100% locally on your machine with zero external network requests."}}, {"@type": "Question", "name": "Will LaTeX mathematical formulas render correctly in Obsidian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. ThreadMint preserves inline math with single dollar signs and block equations with double dollar signs, which Obsidian renders natively using its built-in MathJax engine."}}, {"@type": "Question", "name": "What AI platforms are supported by ThreadMint for Obsidian export?", "acceptedAnswer": {"@type": "Answer", "text": "ThreadMint currently supports ChatGPT, Google Gemini, Claude, and DeepSeek, providing consistent Markdown formatting across all four web platforms."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ThreadMint", "operatingSystem": "Chrome, Edge", "applicationCategory": "ProductivityApplication", "url": "https://yowyow132.github.io/threadmint-pro/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-128.png" alt="ThreadMint logo" width="32" height="32" class="brand-logo">
+        <span class="brand-name">ThreadMint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">ThreadMint Home</a>
+        <a href="./index.html">All Guides</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Install Free on Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-main">
+    <article class="guide-wrap">
+      <div class="guide-crumb">
+        <a href="../index.html">ThreadMint Home</a>
+        <span>/</span>
+        <a href="./index.html">All Guides</a>
+      </div>
+
+      <header class="guide-hero">
+        <div class="kicker">OBSIDIAN INTEGRATION</div>
+        <h1>How to Export DeepSeek Chats to Obsidian with Clean Markdown and YAML</h1>
+        <p class="guide-lead">Exporting DeepSeek, Claude, or ChatGPT threads into Obsidian often results in broken LaTeX syntax, unclosed code blocks, and missing metadata. ThreadMint extracts your chat turns directly in the browser and outputs clean Markdown files ready for your personal knowledge base. You can archive full conversations or cherry-picked turns without uploading private conversation data to external servers.</p>
+      </header>
+
+      <div class="guide-shot">
+        <img src="../assets/shot-outline.png" alt="ThreadMint outline sidebar and clean Markdown export for DeepSeek and AI chats" width="1280" height="800" loading="eager">
+      </div>
+
+        <section class="guide-section">
+          <h2>Common Issues When Copying DeepSeek into Obsidian</h2>
+          <p>Standard browser copying from DeepSeek web interfaces frequently strips semantic markdown fences, flattens LaTeX equations into unreadable plaintext, and drops table borders. In long research sessions, manual copying also requires scrolling back through dozens of prompt turns, which can trigger browser lag or accidental page reloads.</p>
+          <p>Furthermore, Obsidian notes require structured frontmatter to integrate cleanly with Dataview queries and tag-based folder systems. Manually writing YAML headers for every exported conversation is time-consuming and inconsistent across multiple AI tools.</p>
+          <ul>
+            <li>LaTeX math formulas often lose their dollar delimiters or break across multiple lines when pasted manually.</li>
+            <li>Code blocks frequently lose syntax highlighting tags or fail to preserve indentation when copied from web viewports.</li>
+            <li>Lengthy chats suffer from virtual DOM truncation, meaning off-screen prompts are not captured in a standard copy command.</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>Local Markdown Extraction with Preserved Math and Fences</h2>
+          <p>ThreadMint runs locally as a Chrome and Microsoft Edge extension to parse chat turns directly from DeepSeek, Google Gemini, Claude, and ChatGPT DOM nodes. It formats code snippets with exact syntax tags, converts mathematical notation into standard MathJax or KaTeX dollar notation, and formats tables using standard pipe syntax.</p>
+          <p>The free version provides instantaneous Markdown copy and download capabilities, accompanied by a live Question Outline in the side panel for immediate navigation. The Pro Lifetime license adds Obsidian-ready YAML frontmatter generation, custom tags, and cherry-picking to choose exact Q&amp;A turns.</p>
+          <ul>
+            <li>Press Alt+Shift+M to open the side panel and inspect the live Question Outline of all conversation turns.</li>
+            <li>Export directly to your Obsidian vault folder using clean Markdown download or one-click clipboard copying.</li>
+            <li>Configure frontmatter fields such as source platform, date, title, and custom tags for automated indexing in Obsidian.</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>Structuring Chats for Long-Term Personal Knowledge Management</h2>
+          <p>When integrating AI transcripts into a Second Brain or Zettelkasten system, raw conversation dumps quickly clutter vault search results. Filtering conversation turns before saving ensures that only actionable technical answers, debugging steps, and conceptual summaries enter your permanent vault.</p>
+          <p>With ThreadMint Pro, the cherry-pick feature allows you to uncheck casual trial-and-error prompts, exporting only the final verified solutions. For conversations spanning days, the Load All feature unfolds lazy-loaded browser history prior to parsing, guaranteeing a complete archive.</p>
+          <ul>
+            <li>Cherry-pick specific Q&amp;A turns to keep your vault focused on verified answers rather than prompt revisions.</li>
+            <li>Use the Load All tool to expand deep conversational histories that the web app has dynamically unmounted.</li>
+            <li>View extracted notes in Mint Studio using the Obsidian Dark theme to match your native vault reading experience.</li>
+          </ul>
+        </section>
+
+      <section class="guide-section">
+        <h2>Step-by-step workflow</h2>
+        <ol class="guide-steps">
+          <li>Navigate to your DeepSeek, ChatGPT, or Claude chat in Chrome or Microsoft Edge and press Alt+Shift+M to launch ThreadMint.</li>
+          <li>Click Load All if you are archiving an extended conversation to ensure all historical DOM turns are rendered in memory.</li>
+          <li>Review the live Question Outline in the side panel and deselect any turns you do not wish to include in your vault.</li>
+          <li>Select Markdown with YAML frontmatter, specify your custom vault tags, and click Download to save the note directly into your Obsidian folder.</li>
+        </ol>
+      </section>
+
+      <aside class="guide-cta">
+        <h2>Try ThreadMint 100% locally in your browser</h2>
+        <p>Unlimited single-thread Markdown copy &amp; export is free forever. Unlock Cherry-Pick, Auto-Redact, Offline HTML Reader, Vector PDF, 2x PNG cards, and Obsidian YAML Vault for a one-time $5.99.</p>
+        <div class="guide-cta-actions">
+          <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Install Free on Chrome</a>
+          <a class="btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/jfdoinpgbmafildfemhmjcehobkcnnal" target="_blank" rel="noopener noreferrer">Install Free on Edge</a>
+          <a class="btn-ghost" href="https://yowtow.gumroad.com/l/threadmint-pro" target="_blank" rel="noopener noreferrer">Get Pro Lifetime ($5.99)</a>
+        </div>
+      </aside>
+
+      <section class="guide-section">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Does ThreadMint upload my DeepSeek conversation data to any server?</h3>
+            <p>No. ThreadMint operates entirely within your browser runtime. Parsing, LaTeX formatting, redaction, and Markdown generation occur 100% locally on your machine with zero external network requests.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Will LaTeX mathematical formulas render correctly in Obsidian?</h3>
+            <p>Yes. ThreadMint preserves inline math with single dollar signs and block equations with double dollar signs, which Obsidian renders natively using its built-in MathJax engine.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What AI platforms are supported by ThreadMint for Obsidian export?</h3>
+            <p>ThreadMint currently supports ChatGPT, Google Gemini, Claude, and DeepSeek, providing consistent Markdown formatting across all four web platforms.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>More guides</h2>
+        <ul class="related-list">
+          <li><a href="./export-chatgpt-pdf-math-latex.html">Export ChatGPT to Vector PDF Without Broken LaTeX Math or Page Cuts</a></li>
+          <li><a href="./redact-api-keys-chatgpt-claude-screenshots.html">How to Auto-Redact API Keys, Emails, and Paths Before Sharing AI Chats</a></li>
+          <li><a href="./save-ai-rp-story-offline-zh.html">DeepSeek 與 ChatGPT 長篇 RP 故事對話如何存成手機離線 HTML 閱讀檔</a></li>
+          <li><a href="./chatgpt-gemini-obsidian-export-zh.html">ChatGPT、Gemini 與 Claude 長對話一鍵目錄跳轉與匯出 Obsidian 筆記指南</a></li>
+          <li><a href="./chatgpt-deepseek-export-obsidian-ja.html">ChatGPT・DeepSeek・Claudeの長文対話をObsidianとPDFへ保存する完全ガイド</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

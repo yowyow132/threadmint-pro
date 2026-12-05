@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>DeepSeek 與 ChatGPT RP 故事長對話如何存成手機離線 HTML 閱讀檔：自訂角色與備份教學 | ThreadMint</title>
+  <meta name="description" content="長篇 AI 角色扮演或小說共創對話常面臨瀏覽器卡頓與備份難題。本文說明如何使用 ThreadMint 的 Load All 完整載入歷史紀錄，透過 Cherry-Pick 剔除重骰與無效對話，並切換至 RP 故事模式自訂角色名稱與保留插圖，一鍵匯出為適合手機離線瀏覽的單檔 HTML 閱讀器或純淨 Markdown。">
+  <link rel="canonical" href="https://yowyow132.github.io/threadmint-pro/guides/save-ai-rp-story-offline-zh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DeepSeek 與 ChatGPT 長篇 RP 故事對話如何存成手機離線 HTML 閱讀檔">
+  <meta property="og:description" content="長篇 AI 角色扮演或小說共創對話常面臨瀏覽器卡頓與備份難題。本文說明如何使用 ThreadMint 的 Load All 完整載入歷史紀錄，透過 Cherry-Pick 剔除重骰與無效對話，並切換至 RP 故事模式自訂角色名稱與保留插圖，一鍵匯出為適合手機離線瀏覽的單檔 HTML 閱讀器或純淨 Markdown。">
+  <meta property="og:url" content="https://yowyow132.github.io/threadmint-pro/guides/save-ai-rp-story-offline-zh.html">
+  <meta property="og:image" content="https://yowyow132.github.io/threadmint-pro/assets/shot-cjk.png">
+  <link rel="icon" href="../assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .guide-main { padding: 48px 0 80px; }
+    .guide-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .guide-crumb { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.92rem; color: var(--sub); margin-bottom: 18px; }
+    .guide-crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .guide-hero { margin-bottom: 32px; }
+    .guide-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.22; margin: 10px 0 14px; }
+    .guide-lead { font-size: 1.08rem; line-height: 1.7; color: var(--sub); }
+    .guide-shot { margin: 28px 0 36px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .guide-shot img { display: block; width: 100%; height: auto; }
+    .guide-section { margin: 34px 0; }
+    .guide-section h2 { font-size: 1.38rem; margin: 0 0 12px; line-height: 1.35; }
+    .guide-section p { line-height: 1.75; color: var(--ink); margin: 0 0 12px; }
+    .guide-section ul, .guide-steps { padding-left: 22px; line-height: 1.75; margin: 10px 0 0; }
+    .guide-section li, .guide-steps li { margin-bottom: 8px; }
+    .guide-cta { margin: 40px 0; padding: 26px; border: 1px solid var(--accent); border-radius: 16px; background: var(--surface); }
+    .guide-cta h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    .guide-cta p { margin: 0 0 18px; line-height: 1.65; color: var(--sub); }
+    .guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .faq-grid { display: grid; gap: 14px; margin-top: 14px; }
+    .faq-item { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; line-height: 1.65; color: var(--sub); }
+    .related-list { padding-left: 20px; line-height: 1.8; }
+    .related-list a { color: var(--accent); text-decoration: none; }
+    .related-list a:hover { text-decoration: underline; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "離線 HTML 檔案中的對話圖片在沒網路時也能正常顯示嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。ThreadMint 在產製離線單檔 HTML 時，會將對話中所包含的圖片資料直接封裝進單一 HTML 檔案內，因此即使將手機切換至飛航模式，圖片與文字排版依然能完整顯示。"}}, {"@type": "Question", "name": "使用此工具備份小說對話時，故事內容會被上傳到第三方伺服器嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。ThreadMint 100% 在您的本機瀏覽器內運行，所有解析、排版與檔案生成皆在前端完成，不會將任何對話紀錄、角色設定或圖片上傳至任何外部伺服器。"}}, {"@type": "Question", "name": "免費版與 Pro 版在故事備份上有什麼具體差別？", "acceptedAnswer": {"@type": "Answer", "text": "免費版提供無次數限制的側邊欄目錄跳轉、純淨 Markdown 複製與下載，以及 Mint Studio 預覽（含 RP 模式）。Pro 版（一次性買斷 5.99 美元）則解鎖 Load All 一鍵滾動載入、Cherry-Pick 輪次挑選、單檔離線 HTML 閱讀器、純淨 TXT 電子書、向量 PDF 與 2x PNG 匯出。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ThreadMint", "operatingSystem": "Chrome, Edge", "applicationCategory": "ProductivityApplication", "url": "https://yowyow132.github.io/threadmint-pro/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-128.png" alt="ThreadMint logo" width="32" height="32" class="brand-logo">
+        <span class="brand-name">ThreadMint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">ThreadMint 首頁</a>
+        <a href="./index.html">全部教學指南</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Chrome 商店免費安裝</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-main">
+    <article class="guide-wrap">
+      <div class="guide-crumb">
+        <a href="../index.html">ThreadMint 首頁</a>
+        <span>/</span>
+        <a href="./index.html">全部教學指南</a>
+      </div>
+
+      <header class="guide-hero">
+        <div class="kicker">AI RP 故事備份指南</div>
+        <h1>DeepSeek 與 ChatGPT 長篇 RP 故事對話如何存成手機離線 HTML 閱讀檔</h1>
+        <p class="guide-lead">在 ChatGPT 或 DeepSeek 進行長篇角色扮演（RP）或小說共創時，數百輪對話常因網頁懶加載而難以翻閱，更可能因平台改版或斷網而丟失紀錄。ThreadMint 提供完全在瀏覽器本機運行的解決方案，讓您一鍵載入完整歷史對話並剔除重骰內容。透過內建的 RP 故事模式，您可以自訂使用者與 AI 的角色名稱，將包含插圖的故事完整匯出為能在手機離線流暢閱讀的單檔 HTML 或純淨 TXT 電子書。</p>
+      </header>
+
+      <div class="guide-shot">
+        <img src="../assets/shot-cjk.png" alt="Mint Studio RP 故事模式繁體中文排版與自訂角色名稱預覽" width="1280" height="800" loading="eager">
+      </div>
+
+        <section class="guide-section">
+          <h2>解決長篇 RP 歷史對話載入與重骰內容整理問題</h2>
+          <p>在進行深入的 AI 跑團、角色扮演或長篇故事創作時，對話往往會累積數十甚至數百輪。網頁端為維護效能通常採用懶加載（Lazy Loading），使得手動向上滾動尋找早期情節變得異常費時且容易造成頁面崩潰。</p>
+          <p>此外，創作過程中難免會有角色語氣失常（OOC）或生成不符預期而反覆重骰的情況。若直接全選複製，會將大量廢棄對話混入正式劇情中，造成閱讀體驗破碎。</p>
+          <ul>
+            <li>使用 Pro 版 Load All 功能，自動滾動展開所有懶加載的長篇對話歷史，無需手動拉動滾動條。</li>
+            <li>透過 Cherry-Pick 功能點選勾選框，精確剔除重骰、測試指令或偏離劇情的問答輪次。</li>
+            <li>免費版支援使用 Alt+Shift+M 快速鍵開啟側邊欄提問目錄，快速跳轉檢視不同章節節點。</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>Mint Studio RP 故事模式：自訂角色名稱與對話排版</h2>
+          <p>原生 AI 介面通常固定顯示 User 與 ChatGPT、Claude、DeepSeek 或 Gemini 的預設名稱，無法呈現劇本或小說的沉浸感。ThreadMint 內建的 Mint Studio 提供專為敘事設計的 RP / 故事模式。</p>
+          <p>您可以將使用者名稱自訂為主角名稱，將 AI 名稱替換為指定角色名或旁白。對話氣泡會自動轉換為小說對白排版，並完整保留對話中生成或上傳的插圖與場景描述。</p>
+          <ul>
+            <li>自訂雙方角色顯示名稱，將預設 AI 標籤轉換為自訂主角與對手戲角色名字。</li>
+            <li>完整保留對話中的插圖與 Markdown 格式，包含粗體強調、對白引號與環境描述區塊。</li>
+            <li>Mint Studio 提供即時排版預覽，並可在 RP 故事模式與 4 種主題（Editorial Light、Obsidian Dark、Academic Paper、Social Card）間自由切換。</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>匯出單檔離線 HTML 閱讀器與多種備份格式</h2>
+          <p>完成內容挑選與角色設定後，您可以將整部長篇故事匯出為單一離線 HTML 檔案。此檔案將所有 CSS 樣式與對話圖片直接整合於單一檔案中，無需連接網路或架設伺服器即可在手機與平板上以流暢的排版翻閱。</p>
+          <p>除了 HTML 離線閱讀檔外，ThreadMint 也支援多種備份需求。免費版可無限制匯出乾淨的 Markdown 格式，Pro 終身買斷版（Gumroad 一次性付費 5.99 美元，無訂閱費）則額外提供純淨 TXT 電子書、向量列印 PDF 與 2x 高解析度 PNG 分享卡片。</p>
+          <ul>
+            <li>單檔離線 HTML 閱讀器：所有樣式與圖片內嵌封裝，透過通訊軟體或雲端硬碟傳至手機即可在 Safari 或 Chrome 離線開啟閱讀。</li>
+            <li>純淨 TXT 電子書（Pro 版）：去除網頁標籤與雜訊，方便匯入各類電子書閱讀器進行沉浸式閱讀。</li>
+            <li>乾淨 Markdown 匯出（免費無上限）：完整保留標題、程式碼區塊、表格與數學公式，適合匯入個人筆記工具。</li>
+          </ul>
+        </section>
+
+      <section class="guide-section">
+        <h2>實際操作步驟</h2>
+        <ol class="guide-steps">
+          <li>在 Chrome 或 Edge 瀏覽器開啟包含 RP 故事的 ChatGPT 或 DeepSeek 對話頁面，按下快捷鍵 Alt+Shift+M 開啟 ThreadMint 側邊欄。</li>
+          <li>點擊 Load All 自動展開完整歷史紀錄，並透過 Cherry-Pick 勾選保留正式劇情的問答輪次，過濾無效重骰。</li>
+          <li>點擊 Mint Studio 進入預覽介面，切換至 RP / 故事模式，在自訂欄位輸入使用者與 AI 的角色名稱。</li>
+          <li>確認排版與圖片無誤後，於 Pro 匯出選單點選 Offline Single-file HTML 下載離線閱讀檔，傳送至手機即可隨時翻閱。</li>
+        </ol>
+      </section>
+
+      <aside class="guide-cta">
+        <h2>在瀏覽器 100% 本機端試用 ThreadMint</h2>
+        <p>單篇純淨 Markdown 複製與匯出永久免費無上限；如有跨長對話展開、隱私遮蔽、Obsidian 標籤整理、離線手機 HTML 閱讀器或向量 PDF 需求，可單次 $5.99 永久解鎖 Pro 版（無訂閱制）。</p>
+        <div class="guide-cta-actions">
+          <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Chrome 商店免費安裝</a>
+          <a class="btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/jfdoinpgbmafildfemhmjcehobkcnnal" target="_blank" rel="noopener noreferrer">Edge 商店免費安裝</a>
+          <a class="btn-ghost" href="https://yowtow.gumroad.com/l/threadmint-pro" target="_blank" rel="noopener noreferrer">Pro 終身買斷 ($5.99)</a>
+        </div>
+      </aside>
+
+      <section class="guide-section">
+        <h2>常見問題 FAQ</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>離線 HTML 檔案中的對話圖片在沒網路時也能正常顯示嗎？</h3>
+            <p>可以。ThreadMint 在產製離線單檔 HTML 時，會將對話中所包含的圖片資料直接封裝進單一 HTML 檔案內，因此即使將手機切換至飛航模式，圖片與文字排版依然能完整顯示。</p>
+          </div>
+          <div class="faq-item">
+            <h3>使用此工具備份小說對話時，故事內容會被上傳到第三方伺服器嗎？</h3>
+            <p>不會。ThreadMint 100% 在您的本機瀏覽器內運行，所有解析、排版與檔案生成皆在前端完成，不會將任何對話紀錄、角色設定或圖片上傳至任何外部伺服器。</p>
+          </div>
+          <div class="faq-item">
+            <h3>免費版與 Pro 版在故事備份上有什麼具體差別？</h3>
+            <p>免費版提供無次數限制的側邊欄目錄跳轉、純淨 Markdown 複製與下載，以及 Mint Studio 預覽（含 RP 模式）。Pro 版（一次性買斷 5.99 美元）則解鎖 Load All 一鍵滾動載入、Cherry-Pick 輪次挑選、單檔離線 HTML 閱讀器、純淨 TXT 電子書、向量 PDF 與 2x PNG 匯出。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>延伸閱讀</h2>
+        <ul class="related-list">
+          <li><a href="./export-deepseek-to-obsidian.html">How to Export DeepSeek Chats to Obsidian with Clean Markdown and YAML</a></li>
+          <li><a href="./export-chatgpt-pdf-math-latex.html">Export ChatGPT to Vector PDF Without Broken LaTeX Math or Page Cuts</a></li>
+          <li><a href="./redact-api-keys-chatgpt-claude-screenshots.html">How to Auto-Redact API Keys, Emails, and Paths Before Sharing AI Chats</a></li>
+          <li><a href="./chatgpt-gemini-obsidian-export-zh.html">ChatGPT、Gemini 與 Claude 長對話一鍵目錄跳轉與匯出 Obsidian 筆記指南</a></li>
+          <li><a href="./chatgpt-deepseek-export-obsidian-ja.html">ChatGPT・DeepSeek・Claudeの長文対話をObsidianとPDFへ保存する完全ガイド</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

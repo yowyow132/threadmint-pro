@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>ChatGPT・DeepSeek・Claudeの長文チャットをObsidian・PDFへ100%ローカル書き出しする方法 | ThreadMint</title>
+  <meta name="description" content="ChatGPT、DeepSeek、Claudeの長文チャットをObsidianやPDFへ保存する方法を解説。ThreadMintはサイドバー目次での即座移動や数式対応Markdownの無料書き出しに対応。Pro版ではAPIキーのローカル自動マスキング、YAML付きObsidian出力、オフラインHTML保存が可能です。">
+  <link rel="canonical" href="https://yowyow132.github.io/threadmint-pro/guides/chatgpt-deepseek-export-obsidian-ja.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ChatGPT・DeepSeek・Claudeの長文対話をObsidianとPDFへ保存する完全ガイド">
+  <meta property="og:description" content="ChatGPT、DeepSeek、Claudeの長文チャットをObsidianやPDFへ保存する方法を解説。ThreadMintはサイドバー目次での即座移動や数式対応Markdownの無料書き出しに対応。Pro版ではAPIキーのローカル自動マスキング、YAML付きObsidian出力、オフラインHTML保存が可能です。">
+  <meta property="og:url" content="https://yowyow132.github.io/threadmint-pro/guides/chatgpt-deepseek-export-obsidian-ja.html">
+  <meta property="og:image" content="https://yowyow132.github.io/threadmint-pro/assets/shot-dark.png">
+  <link rel="icon" href="../assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .guide-main { padding: 48px 0 80px; }
+    .guide-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .guide-crumb { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.92rem; color: var(--sub); margin-bottom: 18px; }
+    .guide-crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .guide-hero { margin-bottom: 32px; }
+    .guide-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.22; margin: 10px 0 14px; }
+    .guide-lead { font-size: 1.08rem; line-height: 1.7; color: var(--sub); }
+    .guide-shot { margin: 28px 0 36px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .guide-shot img { display: block; width: 100%; height: auto; }
+    .guide-section { margin: 34px 0; }
+    .guide-section h2 { font-size: 1.38rem; margin: 0 0 12px; line-height: 1.35; }
+    .guide-section p { line-height: 1.75; color: var(--ink); margin: 0 0 12px; }
+    .guide-section ul, .guide-steps { padding-left: 22px; line-height: 1.75; margin: 10px 0 0; }
+    .guide-section li, .guide-steps li { margin-bottom: 8px; }
+    .guide-cta { margin: 40px 0; padding: 26px; border: 1px solid var(--accent); border-radius: 16px; background: var(--surface); }
+    .guide-cta h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    .guide-cta p { margin: 0 0 18px; line-height: 1.65; color: var(--sub); }
+    .guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .faq-grid { display: grid; gap: 14px; margin-top: 14px; }
+    .faq-item { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; line-height: 1.65; color: var(--sub); }
+    .related-list { padding-left: 20px; line-height: 1.8; }
+    .related-list a { color: var(--accent); text-decoration: none; }
+    .related-list a:hover { text-decoration: underline; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ThreadMintを使用する際、チャット内容が外部サーバーに送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、一切送信されません。ThreadMintのすべての機能は利用者のブラウザ内部で100%ローカルに完結して実行されます。外部サーバーへの通信やデータ収集は行われないため、プライベートな会話や業務コードも安全に扱えます。"}}, {"@type": "Question", "name": "無料版とPro版の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "無料版では、サイドバー目次と1クリック移動、コードや数式を保持したMarkdownの無制限出力、Mint Studioの基本プレビューが利用可能です。Pro版（5.99ドル買い切り）では、特定ターンの選択（Cherry-Pick）、履歴の一括読み込み（Load All）、秘密情報の自動マスキング（Auto-Redact）、YAML付きObsidian出力、オフラインHTML、ベクターPDF、2x PNG出力が解放されます。"}}, {"@type": "Question", "name": "数式を含む論文のディスカッションでも正常に書き出せますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。LaTeX形式のインライン数式およびブロック数式に対応しており、MarkdownおよびObsidianへのエクスポート時にも構文が崩れることなくそのまま保持されます。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ThreadMint", "operatingSystem": "Chrome, Edge", "applicationCategory": "ProductivityApplication", "url": "https://yowyow132.github.io/threadmint-pro/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-128.png" alt="ThreadMint logo" width="32" height="32" class="brand-logo">
+        <span class="brand-name">ThreadMint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">ThreadMint トップ</a>
+        <a href="./index.html">ガイド一覧</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Chrome で無料追加</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-main">
+    <article class="guide-wrap">
+      <div class="guide-crumb">
+        <a href="../index.html">ThreadMint トップ</a>
+        <span>/</span>
+        <a href="./index.html">ガイド一覧</a>
+      </div>
+
+      <header class="guide-hero">
+        <div class="kicker">OBSIDIAN &amp; PDF 書き出しガイド</div>
+        <h1>ChatGPT・DeepSeek・Claudeの長文対話をObsidianとPDFへ保存する完全ガイド</h1>
+        <p class="guide-lead">開発のデバッグや技術調査でAIとの対話が数十往復を超えると、画面のスクロールが重くなり必要な情報を見失いがちです。ThreadMintはブラウザ内で完全に動作し、サイドバー目次により任意の質問へ瞬時にジャンプできる拡張機能です。無料版でコードや数式を含むMarkdownを無制限に出力できるほか、Pro版を利用すればAPIキー等の秘密情報を自動秘匿し、YAML Frontmatter付きのObsidianノートや印刷用ベクターPDFとして保存できます。</p>
+      </header>
+
+      <div class="guide-shot">
+        <img src="../assets/shot-dark.png" alt="Mint Studio ダークテーマによるChatGPT・DeepSeek会話エクスポート画面" width="1280" height="800" loading="eager">
+      </div>
+
+        <section class="guide-section">
+          <h2>長文スレッドを効率化するサイドバー目次とクイック移動</h2>
+          <p>ChatGPT、Google Gemini、Claude、DeepSeekで複雑なトピックを掘り下げると、チャットが縦に長くなり、初期の回答や特定のソースコードを見返すのが困難になります。</p>
+          <p>ThreadMintは各質問を自動解析し、サイドバーにリアルタイムの質問目次（Question Outline）を生成します。クリックするだけで目的のターンへ瞬時にスクロール移動でき、長時間の作業効率を大幅に高めます。</p>
+          <ul>
+            <li>ショートカットキー Alt+Shift+M で作業中にいつでも目次の表示・非表示を切り替え可能。</li>
+            <li>ChatGPT、Google Gemini、Claude、DeepSeekの主要4大プラットフォームに完全対応。</li>
+            <li>ブラウザの標準機能を邪魔しない軽量設計で、日常的なリサーチやデバッグを妨げません。</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>100%ローカル実行による機密情報の自動秘匿（Auto-Redact）</h2>
+          <p>開発環境のトラブルシューティング中に対話を保存する際、誤ってAPIキー、認証トークン、メールアドレス、電話番号、ローカル端末のパス（C:\Users\ や /Users/ など）を含んだまま共有・保存してしまうリスクがあります。</p>
+          <p>ThreadMint ProのAuto-Redact機能は、ブラウザ内のローカル正規表現処理によってこれらの機密パターンを自動検出し、マスク処理を行います。画像のBase64データには影響を与えずにテキストとコードの安全性のみを確保します。</p>
+          <ul>
+            <li>外部サーバーを一切経由しない100%ローカル処理により、社内規定や機密保持基準に適合。</li>
+            <li>APIキー、個人情報、ファイルパスを自動秘匿し、画像のBase64データはそのまま保持。</li>
+            <li>マスキング後の状態はMint Studioのプレビュー画面で保存前に視覚的に確認可能。</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>Obsidianノート・ベクターPDF・オフラインHTMLへの多用途アーカイブ</h2>
+          <p>蓄積された知見をナレッジベースへ統合するために、ThreadMintは多彩な出力オプションを用意しています。無料版ではコードブロックのシンタックスハイライト、Markdown表、見出し階層、LaTeX数式を崩さずにコピーまたはダウンロードできます。</p>
+          <p>Pro版（Gumroadにて5.99ドルの一括買い切り、サブスクリプション不要）では、タイトルや日付、カスタムタグを付与したYAML Frontmatter付きObsidianノートや、閲覧用オフライン単一HTML、レイアウトの崩れない印刷用ベクターPDF、2x PNGカードへの書き出しが可能です。</p>
+          <ul>
+            <li>無料版Markdown出力：制限回数なしで数式や表、コードを保持したクリーンなMarkdownを保存。</li>
+            <li>Obsidian対応（Pro）：YAML Frontmatterとタグメタデータを自動挿入し、ローカルTagged Vaultとして整理。</li>
+            <li>高品質フォーマット（Pro）：レイアウトを整えた単一HTMLリーダー、ベクターPDF、プレーンTXT電子書籍に対応。</li>
+          </ul>
+        </section>
+
+      <section class="guide-section">
+        <h2>手順ガイド</h2>
+        <ol class="guide-steps">
+          <li>ChatGPT、Gemini、Claude、DeepSeekの対話画面で Alt+Shift+M を押し、ThreadMintサイドバーを開きます。</li>
+          <li>目次で会話内容を確認し、必要に応じてPro版のCherry-Pickで必要なQ&amp;Aターンのみを選択します。</li>
+          <li>Mint Studioを開き、Auto-Redactによる機密情報の秘匿設定やタグの追加を行います。</li>
+          <li>ExportメニューからObsidian Markdown、オフラインHTML、または印刷用ベクターPDFを選択してダウンロードします。</li>
+        </ol>
+      </section>
+
+      <aside class="guide-cta">
+        <h2>ブラウザ内で 100% ローカル処理の ThreadMint を試す</h2>
+        <p>クリーンな Markdown コピーと書き出しは回数無制限でずっと無料。必要な発言の抽出、機密情報の自動マスキング、オフライン HTML、ベクター PDF、Obsidian 連携は買い切り $5.99（サブスクなし）で利用できます。</p>
+        <div class="guide-cta-actions">
+          <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Chrome で無料追加</a>
+          <a class="btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/jfdoinpgbmafildfemhmjcehobkcnnal" target="_blank" rel="noopener noreferrer">Edge で無料追加</a>
+          <a class="btn-ghost" href="https://yowtow.gumroad.com/l/threadmint-pro" target="_blank" rel="noopener noreferrer">Pro 永久版 ($5.99)</a>
+        </div>
+      </aside>
+
+      <section class="guide-section">
+        <h2>よくある質問 FAQ</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>ThreadMintを使用する際、チャット内容が外部サーバーに送信されますか？</h3>
+            <p>いいえ、一切送信されません。ThreadMintのすべての機能は利用者のブラウザ内部で100%ローカルに完結して実行されます。外部サーバーへの通信やデータ収集は行われないため、プライベートな会話や業務コードも安全に扱えます。</p>
+          </div>
+          <div class="faq-item">
+            <h3>無料版とPro版の違いは何ですか？</h3>
+            <p>無料版では、サイドバー目次と1クリック移動、コードや数式を保持したMarkdownの無制限出力、Mint Studioの基本プレビューが利用可能です。Pro版（5.99ドル買い切り）では、特定ターンの選択（Cherry-Pick）、履歴の一括読み込み（Load All）、秘密情報の自動マスキング（Auto-Redact）、YAML付きObsidian出力、オフラインHTML、ベクターPDF、2x PNG出力が解放されます。</p>
+          </div>
+          <div class="faq-item">
+            <h3>数式を含む論文のディスカッションでも正常に書き出せますか？</h3>
+            <p>はい。LaTeX形式のインライン数式およびブロック数式に対応しており、MarkdownおよびObsidianへのエクスポート時にも構文が崩れることなくそのまま保持されます。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>関連ガイド</h2>
+        <ul class="related-list">
+          <li><a href="./export-deepseek-to-obsidian.html">How to Export DeepSeek Chats to Obsidian with Clean Markdown and YAML</a></li>
+          <li><a href="./export-chatgpt-pdf-math-latex.html">Export ChatGPT to Vector PDF Without Broken LaTeX Math or Page Cuts</a></li>
+          <li><a href="./redact-api-keys-chatgpt-claude-screenshots.html">How to Auto-Redact API Keys, Emails, and Paths Before Sharing AI Chats</a></li>
+          <li><a href="./save-ai-rp-story-offline-zh.html">DeepSeek 與 ChatGPT 長篇 RP 故事對話如何存成手機離線 HTML 閱讀檔</a></li>
+          <li><a href="./chatgpt-gemini-obsidian-export-zh.html">ChatGPT、Gemini 與 Claude 長對話一鍵目錄跳轉與匯出 Obsidian 筆記指南</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

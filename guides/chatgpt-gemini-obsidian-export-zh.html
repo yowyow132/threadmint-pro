@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>ChatGPT、Gemini、Claude 長對話一鍵目錄跳轉與匯出 Obsidian 筆記教學（100% 本機） | ThreadMint</title>
+  <meta name="description" content="進行深度研究或除錯超過 40 輪對話時，難以在冗長網頁中定位資訊。本文介紹如何使用 ThreadMint 側邊欄目錄秒速跳轉各輪提問，於瀏覽器本機自動遮蔽 API Key 與個人帳號，並將完整問答免費匯出為純淨 Markdown，或透過 Pro 版產生包含 YAML Frontmatter 與自訂標籤的 Obsidian 筆記。">
+  <link rel="canonical" href="https://yowyow132.github.io/threadmint-pro/guides/chatgpt-gemini-obsidian-export-zh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ChatGPT、Gemini 與 Claude 長對話一鍵目錄跳轉與匯出 Obsidian 筆記指南">
+  <meta property="og:description" content="進行深度研究或除錯超過 40 輪對話時，難以在冗長網頁中定位資訊。本文介紹如何使用 ThreadMint 側邊欄目錄秒速跳轉各輪提問，於瀏覽器本機自動遮蔽 API Key 與個人帳號，並將完整問答免費匯出為純淨 Markdown，或透過 Pro 版產生包含 YAML Frontmatter 與自訂標籤的 Obsidian 筆記。">
+  <meta property="og:url" content="https://yowyow132.github.io/threadmint-pro/guides/chatgpt-gemini-obsidian-export-zh.html">
+  <meta property="og:image" content="https://yowyow132.github.io/threadmint-pro/assets/shot-outline.png">
+  <link rel="icon" href="../assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .guide-main { padding: 48px 0 80px; }
+    .guide-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .guide-crumb { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.92rem; color: var(--sub); margin-bottom: 18px; }
+    .guide-crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .guide-hero { margin-bottom: 32px; }
+    .guide-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.22; margin: 10px 0 14px; }
+    .guide-lead { font-size: 1.08rem; line-height: 1.7; color: var(--sub); }
+    .guide-shot { margin: 28px 0 36px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .guide-shot img { display: block; width: 100%; height: auto; }
+    .guide-section { margin: 34px 0; }
+    .guide-section h2 { font-size: 1.38rem; margin: 0 0 12px; line-height: 1.35; }
+    .guide-section p { line-height: 1.75; color: var(--ink); margin: 0 0 12px; }
+    .guide-section ul, .guide-steps { padding-left: 22px; line-height: 1.75; margin: 10px 0 0; }
+    .guide-section li, .guide-steps li { margin-bottom: 8px; }
+    .guide-cta { margin: 40px 0; padding: 26px; border: 1px solid var(--accent); border-radius: 16px; background: var(--surface); }
+    .guide-cta h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    .guide-cta p { margin: 0 0 18px; line-height: 1.65; color: var(--sub); }
+    .guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .faq-grid { display: grid; gap: 14px; margin-top: 14px; }
+    .faq-item { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; line-height: 1.65; color: var(--sub); }
+    .related-list { padding-left: 20px; line-height: 1.8; }
+    .related-list a { color: var(--accent); text-decoration: none; }
+    .related-list a:hover { text-decoration: underline; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "對話中的 LaTeX 數學公式與程式碼區塊匯出到 Obsidian 後能否正常渲染？", "acceptedAnswer": {"@type": "Answer", "text": "可以。ThreadMint 在解析過程會嚴格保留標準 Markdown 語法，程式碼區塊會標記具體程式語言，LaTeX 數學公式（如 $$ 區塊與 $ 內聯公式）也會保持原樣，符合 Obsidian 的原生渲染規範。"}}, {"@type": "Question", "name": "Auto-Redact 會不會誤將程式碼中正常的長字串或圖片資料損壞？", "acceptedAnswer": {"@type": "Answer", "text": "不會。Auto-Redact 採用特定的特徵匹配模式，專門識別常見服務的金鑰格式、憑證字串、通訊資料與系統路徑，並特別設置了對圖片 Base64 編碼字串的保護邏輯，確保圖片與正常代碼不受破壞。"}}, {"@type": "Question", "name": "匯出 Obsidian 功能需要每個月支付訂閱費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。基礎的 Markdown 匯出（包含程式碼、表格與公式）為終身免費無限制；包含 YAML Frontmatter、標籤系統與 Auto-Redact 的進階 Obsidian 匯出功能為 Pro Lifetime 版本，透過 Gumroad 支付一次性 5.99 美元即可永久使用，無任何後續訂閱費用。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ThreadMint", "operatingSystem": "Chrome, Edge", "applicationCategory": "ProductivityApplication", "url": "https://yowyow132.github.io/threadmint-pro/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-128.png" alt="ThreadMint logo" width="32" height="32" class="brand-logo">
+        <span class="brand-name">ThreadMint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">ThreadMint 首頁</a>
+        <a href="./index.html">全部教學指南</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Chrome 商店免費安裝</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-main">
+    <article class="guide-wrap">
+      <div class="guide-crumb">
+        <a href="../index.html">ThreadMint 首頁</a>
+        <span>/</span>
+        <a href="./index.html">全部教學指南</a>
+      </div>
+
+      <header class="guide-hero">
+        <div class="kicker">OBSIDIAN 知識管理與隱私</div>
+        <h1>ChatGPT、Gemini 與 Claude 長對話一鍵目錄跳轉與匯出 Obsidian 筆記指南</h1>
+        <p class="guide-lead">當您在 ChatGPT、Google Gemini、Claude 或 DeepSeek 進行多輪程式除錯與技術研究時，動輒數十輪的問答往往讓頁面變得難以滾動與查找。ThreadMint 透過側邊欄即時產生提問目錄，點擊即可瞬間跳轉至指定輪次，並可在瀏覽器本機端自動過濾敏感金鑰。免費版支援將對話轉為結構化 Markdown 匯出，Pro 版更能直接生成包含 YAML Frontmatter 與標籤的 Obsidian 筆記文件，讓 AI 產出的知識無縫存入個人筆記庫。</p>
+      </header>
+
+      <div class="guide-shot">
+        <img src="../assets/shot-outline.png" alt="ThreadMint 側邊欄提問目錄與自動隱私遮蔽功能畫面" width="1280" height="800" loading="eager">
+      </div>
+
+        <section class="guide-section">
+          <h2>解決長對話滾動痛點：側邊欄即時提問目錄與快速跳轉</h2>
+          <p>在進行技術架構討論或系統排錯時，單一對話串累積超過 40 輪是常見情況。要在冗長且由客戶端動態渲染的對話中重新找到第 12 輪的某個錯誤碼，往往需要耗費大量時間反覆滾動與肉眼搜尋。</p>
+          <p>ThreadMint 在側邊欄提供即時更新的 Question Outline（提問目錄）。擴充功能會自動擷取每輪問答的核心標題與提問內容，讓使用者一鍵點擊即可精確滾動到特定問答節點。</p>
+          <ul>
+            <li>按鍵快捷呼叫：支援透過鍵盤快捷鍵 Alt+Shift+M 隨時展開或收合側邊欄目錄。</li>
+            <li>跨主流平台支援：相容於 ChatGPT、Google Gemini、Claude 與 DeepSeek，自動識別各平台的問答結構。</li>
+            <li>零干擾輕量架構：不破壞原生網頁 DOM 節點，目錄產生完全於瀏覽器記憶體中解析。</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>隱私優先：本機端自動遮蔽敏感資訊與 API Key</h2>
+          <p>將除錯紀錄或工作討論匯出成筆記時，最常見的資安風險在於程式碼區塊或環境設定中遺留了 OpenAI API Key、AWS Token、個人電子郵件、電話號碼或本機系統路徑（如 C:\Users\ 或 /Users/）。</p>
+          <p>ThreadMint Pro 提供 Auto-Redact（本機自動遮蔽）功能。所有規則匹配皆在瀏覽器端透過本機正規表達式完成，能在匯出前自動將金鑰與路徑替換為遮蔽標記，且嚴格保護圖片 Base64 數據不受影響。</p>
+          <ul>
+            <li>自動過濾類型：涵蓋常見 API Key、存取憑證、Email、電話號碼及 Windows/macOS 使用者檔案路徑。</li>
+            <li>安全解析機制：只對文字與程式碼內容進行隱私遮蔽，對話中的 Base64 圖片資料維持原樣不受損害。</li>
+            <li>100% 本機端運作：不發送任何資料到外部網路，杜絕代碼片段與個人隱私外洩風險。</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>無縫串接 Obsidian：從純淨 Markdown 到 YAML Frontmatter 結構化筆記</h2>
+          <p>許多開發者與研究員使用 Obsidian 作為第二大腦，但從網頁手動複製的內容經常帶有混亂的 HTML 格式、跑版的數學公式或遺失的語法突顯。ThreadMint 免費版即可直接複製或下載高品質 Markdown，完整保留程式碼區塊、表格、標題階層與 LaTeX 數學公式。</p>
+          <p>若使用 ThreadMint Pro（Gumroad 一次性 5.99 美元買斷），更能自動在 Markdown 頂部注入 Obsidian 標準 YAML Frontmatter，包含對話標題、日期、原始連結與自訂標籤，並可下載包含標籤歸檔結構的本機 Tagged Vault 壓縮檔。</p>
+          <ul>
+            <li>免費版純淨 Markdown：保持正確的 Code Block 語言標記、Markdown 表格與 LaTeX 語法，免去手動清理負擔。</li>
+            <li>Pro 版 YAML Frontmatter：自動生成符合 Obsidian 規範的元資料，自訂 tags 屬性便於 Dataview 插件索引。</li>
+            <li>Tagged Vault 本機壓縮檔：一鍵將長對話整理為分類資料夾與筆記檔案，直接解壓縮至個人 Obsidian Vault 即可使用。</li>
+          </ul>
+        </section>
+
+      <section class="guide-section">
+        <h2>實際操作步驟</h2>
+        <ol class="guide-steps">
+          <li>在瀏覽器開啟 ChatGPT、Gemini、Claude 或 DeepSeek 討論串，按下 Alt+Shift+M 開啟 ThreadMint 側邊欄。</li>
+          <li>利用側邊欄提問目錄檢視各輪問答，確認需匯出的討論內容。</li>
+          <li>如需匯出 Obsidian 筆記，切換至 Mint Studio 預覽畫面，於 Pro 設定中開啟 Auto-Redact 遮蔽敏感金鑰並輸入自訂筆記標籤。</li>
+          <li>點擊 Export to Obsidian 下載帶有 YAML Frontmatter 的 Markdown 檔案，直接放入 Obsidian 資料夾完成歸檔。</li>
+        </ol>
+      </section>
+
+      <aside class="guide-cta">
+        <h2>在瀏覽器 100% 本機端試用 ThreadMint</h2>
+        <p>單篇純淨 Markdown 複製與匯出永久免費無上限；如有跨長對話展開、隱私遮蔽、Obsidian 標籤整理、離線手機 HTML 閱讀器或向量 PDF 需求，可單次 $5.99 永久解鎖 Pro 版（無訂閱制）。</p>
+        <div class="guide-cta-actions">
+          <a class="btn-primary" href="https://chromewebstore.google.com/detail/eliehkojcjaappdncnbdphingaacnafd" target="_blank" rel="noopener noreferrer">Chrome 商店免費安裝</a>
+          <a class="btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/jfdoinpgbmafildfemhmjcehobkcnnal" target="_blank" rel="noopener noreferrer">Edge 商店免費安裝</a>
+          <a class="btn-ghost" href="https://yowtow.gumroad.com/l/threadmint-pro" target="_blank" rel="noopener noreferrer">Pro 終身買斷 ($5.99)</a>
+        </div>
+      </aside>
+
+      <section class="guide-section">
+        <h2>常見問題 FAQ</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>對話中的 LaTeX 數學公式與程式碼區塊匯出到 Obsidian 後能否正常渲染？</h3>
+            <p>可以。ThreadMint 在解析過程會嚴格保留標準 Markdown 語法，程式碼區塊會標記具體程式語言，LaTeX 數學公式（如 $$ 區塊與 $ 內聯公式）也會保持原樣，符合 Obsidian 的原生渲染規範。</p>
+          </div>
+          <div class="faq-item">
+            <h3>Auto-Redact 會不會誤將程式碼中正常的長字串或圖片資料損壞？</h3>
+            <p>不會。Auto-Redact 採用特定的特徵匹配模式，專門識別常見服務的金鑰格式、憑證字串、通訊資料與系統路徑，並特別設置了對圖片 Base64 編碼字串的保護邏輯，確保圖片與正常代碼不受破壞。</p>
+          </div>
+          <div class="faq-item">
+            <h3>匯出 Obsidian 功能需要每個月支付訂閱費嗎？</h3>
+            <p>不需要。基礎的 Markdown 匯出（包含程式碼、表格與公式）為終身免費無限制；包含 YAML Frontmatter、標籤系統與 Auto-Redact 的進階 Obsidian 匯出功能為 Pro Lifetime 版本，透過 Gumroad 支付一次性 5.99 美元即可永久使用，無任何後續訂閱費用。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>延伸閱讀</h2>
+        <ul class="related-list">
+          <li><a href="./export-deepseek-to-obsidian.html">How to Export DeepSeek Chats to Obsidian with Clean Markdown and YAML</a></li>
+          <li><a href="./export-chatgpt-pdf-math-latex.html">Export ChatGPT to Vector PDF Without Broken LaTeX Math or Page Cuts</a></li>
+          <li><a href="./redact-api-keys-chatgpt-claude-screenshots.html">How to Auto-Redact API Keys, Emails, and Paths Before Sharing AI Chats</a></li>
+          <li><a href="./save-ai-rp-story-offline-zh.html">DeepSeek 與 ChatGPT 長篇 RP 故事對話如何存成手機離線 HTML 閱讀檔</a></li>
+          <li><a href="./chatgpt-deepseek-export-obsidian-ja.html">ChatGPT・DeepSeek・Claudeの長文対話をObsidianとPDFへ保存する完全ガイド</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
