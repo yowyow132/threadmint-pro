@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>FrameMint — Video Timestamp Notes, Slide Snap &amp; Obsidian ZIP Export</title>
+  <meta name="description" content="Snap video timestamps, auto-capture slide changes, and export clickable Markdown, Obsidian local ZIP bundles with binary images, Offline HTML, and Vector PDF. 100% local.">
+  <link rel="canonical" href="https://yowyow132.github.io/threadmint-pro/framemint/">
+  <meta property="og:title" content="FrameMint — Video Timestamp Notes, Slide Snap & Obsidian Export">
+  <meta property="og:description" content="100% local Chrome & Edge extension. Free unlimited timestamp notes & Markdown export; $5.99 one-time for Slide Auto-Snap, Obsidian ZIP bundles, Offline HTML & Vector PDF.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yowyow132.github.io/threadmint-pro/framemint/">
+  <meta property="og:image" content="https://yowyow132.github.io/threadmint-pro/framemint/assets/shot-snap.png">
+  <link rel="icon" href="./assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FrameMint","operatingSystem":"Chrome, Edge","applicationCategory":"ProductivityApplication","url":"https://yowyow132.github.io/threadmint-pro/framemint/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/icon-128.png" alt="FrameMint logo" width="32" height="32" class="brand-logo">
+        <span class="brand-name">FrameMint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#studio" data-i18n="navStudio">Study View</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="./guides/" data-i18n="navGuides">Guides</a>
+        <a href="../index.html">ThreadMint</a>
+        <a href="../framemint-privacy.html" data-i18n="navPrivacy">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <button id="langToggle" type="button" class="btn-ghost" aria-label="Switch language">繁中 / EN</button>
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/amjmekkjgnkeibocphdmggbfpciccpgc" target="_blank" rel="noopener noreferrer" data-i18n="ctaInstallChrome">Install on Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="kicker" data-i18n="heroKicker">CHROME &amp; EDGE EXTENSION · 100% LOCAL</div>
+          <h1 data-i18n="heroTitle">Snap video timestamps, slides, and Obsidian ZIPs locally</h1>
+          <p class="hero-sub" data-i18n="heroSub">Free unlimited clickable timestamp bookmarks and Markdown export; unlock Slide Auto-Snap, local Obsidian ZIP bundles, Offline HTML, and Vector PDF once for $5.99.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://chromewebstore.google.com/detail/amjmekkjgnkeibocphdmggbfpciccpgc" target="_blank" rel="noopener noreferrer" data-i18n="heroChromeBtn">Chrome Web Store</a>
+            <a class="btn-secondary" href="https://yowtow.gumroad.com/l/framemint-pro" target="_blank" rel="noopener noreferrer" data-i18n="heroProBtn">Pro Lifetime ($5.99)</a>
+            <a class="btn-ghost" href="./guides/" data-i18n="heroGuidesBtn">Read Guides</a>
+          </div>
+          <ul class="platform-list" aria-label="Supported video platforms">
+            <li>YouTube</li>
+            <li>Bilibili</li>
+            <li>Udemy</li>
+            <li>Coursera</li>
+            <li>Vimeo</li>
+            <li>Twitch</li>
+            <li>+ Custom Sites</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <div class="shot-frame">
+            <img src="./assets/shot-snap.png" alt="FrameMint Side Panel capturing YouTube timestamp and frame snapshot" fetchpriority="high" width="1280" height="800" class="shot-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="wrap split-grid">
+        <div class="split-copy">
+          <div class="section-tag" data-i18n="obsidianTag">ZERO BROKEN CLOUD LINKS</div>
+          <h2 data-i18n="obsidianTitle">Bundle Markdown + binary screenshots straight into your Obsidian Vault</h2>
+          <p data-i18n="obsidianDesc">Other video clippers host your screenshots on paid servers that break when you cancel. FrameMint packages clean Markdown, YAML tags, and real PNG files inside a local ZIP you own forever.</p>
+
+          <div class="redact-demo" role="region" aria-label="Export format preview">
+            <div class="demo-bar">
+              <span class="demo-label" data-i18n="demoPreviewLabel">Export Output</span>
+              <button id="formatToggleBtn" type="button" class="demo-switch" aria-pressed="true" data-i18n="demoSwitchObsidian">Obsidian Local ZIP</button>
+            </div>
+            <pre id="formatCodeBlock" class="demo-code"><code></code></pre>
+          </div>
+        </div>
+
+        <div class="split-visual">
+          <div class="shot-frame">
+            <img src="./assets/shot-obsidian.png" alt="FrameMint Obsidian local ZIP structure with binary assets and wikilinks" loading="lazy" width="1280" height="800" class="shot-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-tag" data-i18n="studioTag">AUTO-SNAP &amp; STUDY VIEW</div>
+          <h2 data-i18n="studioTitle">Hands-free slide detection, 3 study themes, Offline HTML &amp; Vector PDF</h2>
+          <p data-i18n="studioDesc">Preview any video notebook across Editorial Light, Study Paper, and Obsidian Dark themes in Study View before exporting.</p>
+        </div>
+
+        <div class="two-up">
+          <div class="shot-frame">
+            <img src="./assets/shot-autosnap.png" alt="FrameMint Auto-Snap slide change detection during a lecture video" loading="lazy" width="1280" height="800" class="shot-img">
+          </div>
+          <div class="shot-frame">
+            <img src="./assets/shot-themes.png" alt="FrameMint Study View themes and 4-language UI preview" loading="lazy" width="1280" height="800" class="shot-img">
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3 data-i18n="f1Title">Slide-Change Auto-Snap</h3>
+            <p data-i18n="f1Desc">Detects slide transitions hands-free during long lectures and automatically captures timestamps, screenshots, and subtitles.</p>
+          </article>
+          <article class="feature-card">
+            <h3 data-i18n="f2Title">True Obsidian Local ZIP</h3>
+            <p data-i18n="f2Desc">Generates ready-to-drop .zip bundles with YAML frontmatter, clickable video links, and local ![[assets/...]] binary images.</p>
+          </article>
+          <article class="feature-card">
+            <h3 data-i18n="f3Title">Offline HTML &amp; Vector PDF</h3>
+            <p data-i18n="f3Desc">Export single-file offline study guides or print crisp Vector PDFs, plus organize tagged notebooks in your local Vault.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-tag" data-i18n="pricingTag">SIMPLE PRICING</div>
+          <h2 data-i18n="pricingTitle">Unlimited timestamp bookmarks for free, one-time $5.99 for Pro</h2>
+          <p data-i18n="pricingDesc">Zero accounts, zero cloud servers, and zero subscriptions. Built by ThreadMint Studio.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-head">
+              <h3 data-i18n="freeName">Free</h3>
+              <span class="price-num">$0</span>
+            </div>
+            <ul class="price-list">
+              <li data-i18n="freeItem1">Universal HTML5 video timestamp bookmarks (Alt+Shift+S)</li>
+              <li data-i18n="freeItem2">Auto-pause while typing notes &amp; 1-click Seek jump</li>
+              <li data-i18n="freeItem3">Unlimited clickable Markdown copy &amp; .md download</li>
+              <li data-i18n="freeItem4">Free Study View live preview across 3 themes</li>
+            </ul>
+            <a class="btn-secondary full-btn" href="https://chromewebstore.google.com/detail/amjmekkjgnkeibocphdmggbfpciccpgc" target="_blank" rel="noopener noreferrer" data-i18n="freeCta">Install on Chrome</a>
+          </div>
+
+          <div class="price-card is-pro">
+            <div class="price-head">
+              <h3 data-i18n="proName">Pro Lifetime</h3>
+              <span class="price-num">$5.99</span>
+            </div>
+            <ul class="price-list">
+              <li data-i18n="proItem1">High-res frame screenshots attached to every note</li>
+              <li data-i18n="proItem2">Hands-free Slide-Change Auto-Snap detector</li>
+              <li data-i18n="proItem3">Obsidian Local ZIP bundles (![[assets/...]] + YAML)</li>
+              <li data-i18n="proItem4">Offline HTML study guide, Vector PDF &amp; Tagged Vault</li>
+            </ul>
+            <a class="btn-primary full-btn" href="https://yowtow.gumroad.com/l/framemint-pro" target="_blank" rel="noopener noreferrer" data-i18n="proCta">Get Pro Lifetime Key ($5.99)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/icon-128.png" alt="" width="24" height="24" loading="lazy">
+        <span>FrameMint by ThreadMint Studio — 100% local video study notes.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">ThreadMint</a>
+        <a href="./guides/" data-i18n="footerGuides">Guides</a>
+        <a href="../framemint-privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+        <a href="https://yowtow.gumroad.com/l/framemint-pro" target="_blank" rel="noopener noreferrer" data-i18n="footerStore">Gumroad Pro License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>線上課程與大學錄播影片如何自動偵測投影片換頁截圖？Udemy 與自訂網站 100% 本機免雲端筆記指南 | FrameMint</title>
+  <meta name="description" content="觀看 Udemy、Coursera 或校園自訂錄播課程時，手動截圖往往打斷思考流程。FrameMint 具備投影片換頁自動截圖功能，能依據低、中、高靈敏度自動辨識投影片切換並擷取字幕，全程 100% 於瀏覽器本機運算，更能匯出單檔離線 HTML 複習指南與向量 PDF，大幅提升學習效率。">
+  <link rel="canonical" href="https://yowyow132.github.io/threadmint-pro/framemint/guides/lecture-slide-auto-snap-zh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="線上課程與大學錄播影片自動偵測投影片換頁截圖：100% 瀏覽器本機免雲端教學">
+  <meta property="og:description" content="觀看 Udemy、Coursera 或校園自訂錄播課程時，手動截圖往往打斷思考流程。FrameMint 具備投影片換頁自動截圖功能，能依據低、中、高靈敏度自動辨識投影片切換並擷取字幕，全程 100% 於瀏覽器本機運算，更能匯出單檔離線 HTML 複習指南與向量 PDF，大幅提升學習效率。">
+  <meta property="og:url" content="https://yowyow132.github.io/threadmint-pro/framemint/guides/lecture-slide-auto-snap-zh.html">
+  <meta property="og:image" content="https://yowyow132.github.io/threadmint-pro/framemint/assets/shot-autosnap.png">
+  <link rel="icon" href="../assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .guide-main { padding: 48px 0 80px; }
+    .guide-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .guide-crumb { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.92rem; color: var(--sub); margin-bottom: 18px; }
+    .guide-crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .guide-hero { margin-bottom: 32px; }
+    .guide-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.22; margin: 10px 0 14px; }
+    .guide-lead { font-size: 1.08rem; line-height: 1.7; color: var(--sub); }
+    .guide-shot { margin: 28px 0 36px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .guide-shot img { display: block; width: 100%; height: auto; }
+    .guide-section { margin: 34px 0; }
+    .guide-section h2 { font-size: 1.38rem; margin: 0 0 12px; line-height: 1.35; }
+    .guide-section p { line-height: 1.75; color: var(--ink); margin: 0 0 12px; }
+    .guide-section ul, .guide-steps { padding-left: 22px; line-height: 1.75; margin: 10px 0 0; }
+    .guide-section li, .guide-steps li { margin-bottom: 8px; }
+    .guide-cta { margin: 40px 0; padding: 26px; border: 1px solid var(--accent); border-radius: 16px; background: var(--surface); }
+    .guide-cta h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    .guide-cta p { margin: 0 0 18px; line-height: 1.65; color: var(--sub); }
+    .guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .faq-grid { display: grid; gap: 14px; margin-top: 14px; }
+    .faq-item { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; line-height: 1.65; color: var(--sub); }
+    .related-list { padding-left: 20px; line-height: 1.8; }
+    .related-list a { color: var(--accent); text-decoration: none; }
+    .related-list a:hover { text-decoration: underline; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "投影片自動換頁截圖（Auto-Snap）會將講師手勢或游標移動判定為換頁嗎？", "acceptedAnswer": {"@type": "Answer", "text": "FrameMint 提供低（Low）、中（Medium）、高（High）三段靈敏度調整。若課程影片中講師有頻繁滑鼠移動或動畫轉場，可將靈敏度切換為「Low」，演算法會過濾小面積變化，僅在簡報大面積切換時觸發截圖。"}}, {"@type": "Question", "name": "大學內部架設的專用教學錄播系統可以使用自動換頁截圖嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。只要該網頁採用標準 HTML5 視訊播放器且無 DRM 加密保護，在 FrameMint 選單中點擊「Enable on this site」即可一鍵啟用，並享有完整的時間戳與自動換頁截圖功能。"}}, {"@type": "Question", "name": "FrameMint 的自動運算會把課堂影片或截圖傳送至遠端伺服器嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。FrameMint 堅持 100% 瀏覽器本機端架構，畫面比對與影像生成完全在使用者本機記憶體中完成，不會消耗外部伺服器算力，也絕不向任何遠端伺服器上傳學習者的影片資料。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FrameMint", "operatingSystem": "Chrome, Edge", "applicationCategory": "ProductivityApplication", "url": "https://yowyow132.github.io/threadmint-pro/framemint/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-128.png" alt="FrameMint logo" width="32" height="32" class="brand-logo">
+        <span class="brand-name">FrameMint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">FrameMint 首頁</a>
+        <a href="./index.html">全部教學指南</a>
+        <a href="../../index.html">ThreadMint</a>
+        <a href="../../framemint-privacy.html">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/amjmekkjgnkeibocphdmggbfpciccpgc" target="_blank" rel="noopener noreferrer">Chrome 商店頁面</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-main">
+    <article class="guide-wrap">
+      <div class="guide-crumb">
+        <a href="../index.html">FrameMint 首頁</a>
+        <span>/</span>
+        <a href="./index.html">全部教學指南</a>
+      </div>
+
+      <header class="guide-hero">
+        <div class="kicker">投影片自動截圖與數位學習</div>
+        <h1>線上課程與大學錄播影片自動偵測投影片換頁截圖：100% 瀏覽器本機免雲端教學</h1>
+        <p class="guide-lead">在 Udemy、Coursera 或大學內部線上教學系統觀看長達數小時的簡報錄影時，頻繁手動截圖往往會分散專注力並打斷學習節奏。FrameMint 的 Slide-Change Auto-Snap 功能能在後台自動比對畫面差異，精準於投影片換頁瞬間擷取高畫質畫面與字幕，完全不消耗雲端伺服器算力。使用者還能隨時將完整課堂精華匯出為離線單檔 HTML 複習指南或向量 PDF，實現真正解放雙手的無痛複習體驗。</p>
+      </header>
+
+      <div class="guide-shot">
+        <img src="../assets/shot-autosnap.png" alt="FrameMint 自動偵測教學投影片換頁截圖與跨平台支援畫面" width="1280" height="800" loading="eager">
+      </div>
+
+        <section class="guide-section">
+          <h2>解放雙手專注聽講：Slide-Change Auto-Snap 自動偵測換頁原理</h2>
+          <p>傳統線上聽課模式下，學習者必須隨時警惕講師是否更換投影片，稍不留神就會錯過關鍵簡報截圖。若是整場課程長達兩三個小時，手動擷取數十張投影片會極大地消耗學習者的意志力。</p>
+          <p>FrameMint Pro 提供 Slide-Change Auto-Snap（投影片換頁自動截圖）技術。擴充功能直接在瀏覽器記憶體內以低消耗比對演算法偵測視訊畫面變化，提供低（Low）、中（Medium）、高（High）三種靈敏度設定，在講師切換簡報時自動將新投影片幀數、當前時間點與同步字幕記錄至筆記卡片中。</p>
+          <ul>
+            <li>三段式靈敏度切換：依據課程動畫多寡靈活調整低、中、高門檻，避免講師游標或微小動作引發誤觸。</li>
+            <li>免手動全自動記錄：背景靜默執行，精準捕捉每張全新簡報開始出現的時間點與高解析度畫面。</li>
+            <li>字幕與時間戳自動同步：每次觸發換頁時同步抓取當下字幕軌道，保留投影片對應的語音脈絡。</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>全面相容主流平台與學校自訂教學系統：一鍵啟用機制</h2>
+          <p>許多大學或企業採用自有網域架設內部錄播伺服器，一般的專用工具往往因網域白名單限制而無法使用。FrameMint 除了原生適配 YouTube、Bilibili、Udemy、Coursera、Vimeo 與 Twitch 外，更設計了自訂網域擴展機制。</p>
+          <p>當在任何非預設的 HTML5 視訊網站上學習時，使用者只需點擊 FrameMint 側邊欄中的「Enable on this site」按鈕，即可將時間戳捕捉、自動暫停與投影片自動截圖功能掛載至該網頁，針對具備跨網域防護或特殊畫布限制的非 DRM 串流，亦具備自動視窗裁切備援機制（captureVisibleTab crop fallback）。</p>
+          <ul>
+            <li>跨平台原生相容：開箱即用支援 Udemy、Coursera、YouTube、B站、Vimeo 與 Twitch 等主流影音站點。</li>
+            <li>自訂網站一鍵掛載：任何 HTML5 視訊頁面皆可透過「Enable on this site」取得完整的筆記與截圖能力。</li>
+            <li>裁切備援機制：遇上限制存取的非 DRM 視訊串流時，自動啟動畫面可見區域裁切備援，確保順利取圖。</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>離線單檔 HTML 與向量 PDF：構建個人的課堂複習指南</h2>
+          <p>課堂結束後，將龐大的投影片資料與筆記帶走複習是鞏固記憶的關鍵。FrameMint 拒絕綁定專用閱讀軟體，除了提供 Markdown 匯出外，更支援將課堂卡片打包為獨立單一檔案的離線 HTML 檔案。</p>
+          <p>這份 Offline HTML 檔案內建輕量樣式與圖片資料，無須連接網路即可在手機或平板電腦上順暢開啟閱讀。此外，Pro 版亦提供符合出版級排版的向量列印 PDF（Vector Print PDF），便於將簡報重點直接列印或匯入觸控筆記軟體手寫標記。</p>
+          <ul>
+            <li>單檔離線 HTML 指南：所有時間標籤、筆記文字與截圖內嵌於單一 HTML 檔案，離線狀態隨開隨讀。</li>
+            <li>向量列印 PDF 輸出：產生排版清晰且字型銳利的向量 PDF，適合實體列印或匯入 iPad 手寫批註。</li>
+            <li>單次 5.99 美元買斷無訂閱：一次性付費永久擁有自動換頁偵測、高畫質截圖、PDF 與離線 HTML 匯出。</li>
+          </ul>
+        </section>
+
+      <section class="guide-section">
+        <h2>實際操作步驟</h2>
+        <ol class="guide-steps">
+          <li>在瀏覽器開啟 Udemy、Coursera 或自訂大學線上課程視訊頁面，點開 FrameMint 側邊欄面板。</li>
+          <li>若為自訂錄播網址，點擊「Enable on this site」啟用擴充功能支援。</li>
+          <li>在 FrameMint 控制面板中開啟「Slide-Change Auto-Snap」開關，並依簡報類型選擇低、中或高靈敏度。</li>
+          <li>全螢幕播放課程專心聽講，課程結束後點擊匯出「Offline HTML」或「Vector PDF」保存離線複習資料。</li>
+        </ol>
+      </section>
+
+      <aside class="guide-cta">
+        <h2>在瀏覽器 100% 本機端使用 FrameMint</h2>
+        <p>時間戳記書籤、打字自動暫停、純淨 Markdown 匯出與 Study View 預覽永久免費；Pro 一次買斷 $5.99 即可永久解鎖高畫質畫面截圖、投影片換頁自動截圖、Obsidian 本機圖文 ZIP、離線單檔 HTML 與向量 PDF。</p>
+        <div class="guide-cta-actions">
+          <a class="btn-primary" href="https://chromewebstore.google.com/detail/amjmekkjgnkeibocphdmggbfpciccpgc" target="_blank" rel="noopener noreferrer">Chrome 商店頁面</a>
+          <a class="btn-secondary" href="https://yowtow.gumroad.com/l/framemint-pro" target="_blank" rel="noopener noreferrer">Pro 終身買斷 ($5.99)</a>
+          <a class="btn-ghost" href="../../index.html">ThreadMint</a>
+        </div>
+      </aside>
+
+      <section class="guide-section">
+        <h2>常見問題 FAQ</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>投影片自動換頁截圖（Auto-Snap）會將講師手勢或游標移動判定為換頁嗎？</h3>
+            <p>FrameMint 提供低（Low）、中（Medium）、高（High）三段靈敏度調整。若課程影片中講師有頻繁滑鼠移動或動畫轉場，可將靈敏度切換為「Low」，演算法會過濾小面積變化，僅在簡報大面積切換時觸發截圖。</p>
+          </div>
+          <div class="faq-item">
+            <h3>大學內部架設的專用教學錄播系統可以使用自動換頁截圖嗎？</h3>
+            <p>可以。只要該網頁採用標準 HTML5 視訊播放器且無 DRM 加密保護，在 FrameMint 選單中點擊「Enable on this site」即可一鍵啟用，並享有完整的時間戳與自動換頁截圖功能。</p>
+          </div>
+          <div class="faq-item">
+            <h3>FrameMint 的自動運算會把課堂影片或截圖傳送至遠端伺服器嗎？</h3>
+            <p>不會。FrameMint 堅持 100% 瀏覽器本機端架構，畫面比對與影像生成完全在使用者本機記憶體中完成，不會消耗外部伺服器算力，也絕不向任何遠端伺服器上傳學習者的影片資料。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>延伸閱讀</h2>
+        <ul class="related-list">
+          <li><a href="./youtube-notes-to-obsidian-local-zip.html">How to Take YouTube Timestamp Notes &amp; Export Local Obsidian ZIP Bundles</a></li>
+          <li><a href="./auto-capture-lecture-slides-video.html">How to Auto-Capture Lecture Slides from Udemy, Coursera &amp; YouTube Videos</a></li>
+          <li><a href="./bilibili-youtube-video-notes-pdf-html.html">Export Video Study Notes to Offline Single-File HTML &amp; Vector PDF</a></li>
+          <li><a href="./youtube-bilibili-obsidian-notes-zh.html">YouTube 與 Bilibili 教學影片時間戳截圖筆記：匯出本機 Obsidian 圖文 ZIP 完全指南</a></li>
+          <li><a href="./youtube-video-notes-obsidian-ja.html">YouTube・Udemy 講義動画のタイムスタンプとスライドをローカル保存して Obsidian へ出力する完全手順</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

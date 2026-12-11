@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>How to Take YouTube Timestamp Notes &amp; Export Obsidian ZIP Bundles | FrameMint</title>
+  <meta name="description" content="Take timestamped notes on YouTube, auto-pause while typing, and export Obsidian ZIP bundles with real PNG images and wikilinks without broken links.">
+  <link rel="canonical" href="https://yowyow132.github.io/threadmint-pro/framemint/guides/youtube-notes-to-obsidian-local-zip.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Take YouTube Timestamp Notes &amp; Export Local Obsidian ZIP Bundles">
+  <meta property="og:description" content="Take timestamped notes on YouTube, auto-pause while typing, and export Obsidian ZIP bundles with real PNG images and wikilinks without broken links.">
+  <meta property="og:url" content="https://yowyow132.github.io/threadmint-pro/framemint/guides/youtube-notes-to-obsidian-local-zip.html">
+  <meta property="og:image" content="https://yowyow132.github.io/threadmint-pro/framemint/assets/shot-obsidian.png">
+  <link rel="icon" href="../assets/icon-128.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .guide-main { padding: 48px 0 80px; }
+    .guide-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .guide-crumb { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.92rem; color: var(--sub); margin-bottom: 18px; }
+    .guide-crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .guide-hero { margin-bottom: 32px; }
+    .guide-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.22; margin: 10px 0 14px; }
+    .guide-lead { font-size: 1.08rem; line-height: 1.7; color: var(--sub); }
+    .guide-shot { margin: 28px 0 36px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .guide-shot img { display: block; width: 100%; height: auto; }
+    .guide-section { margin: 34px 0; }
+    .guide-section h2 { font-size: 1.38rem; margin: 0 0 12px; line-height: 1.35; }
+    .guide-section p { line-height: 1.75; color: var(--ink); margin: 0 0 12px; }
+    .guide-section ul, .guide-steps { padding-left: 22px; line-height: 1.75; margin: 10px 0 0; }
+    .guide-section li, .guide-steps li { margin-bottom: 8px; }
+    .guide-cta { margin: 40px 0; padding: 26px; border: 1px solid var(--accent); border-radius: 16px; background: var(--surface); }
+    .guide-cta h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    .guide-cta p { margin: 0 0 18px; line-height: 1.65; color: var(--sub); }
+    .guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .faq-grid { display: grid; gap: 14px; margin-top: 14px; }
+    .faq-item { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; line-height: 1.65; color: var(--sub); }
+    .related-list { padding-left: 20px; line-height: 1.8; }
+    .related-list a { color: var(--accent); text-decoration: none; }
+    .related-list a:hover { text-decoration: underline; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an Obsidian plugin or third-party server to use the exported files?", "acceptedAnswer": {"@type": "Answer", "text": "No third-party plugins or servers are required. FrameMint exports standard Markdown files and relative PNG files using standard Obsidian wikilinks (![[assets/filename.png]]) that render natively out of the box."}}, {"@type": "Question", "name": "What happens if a video stream restricts canvas frame extraction?", "acceptedAnswer": {"@type": "Answer", "text": "FrameMint includes a captureVisibleTab crop fallback that automatically clips the visible player area when standard HTML5 canvas capture encounters cross-origin restrictions on DRM-free video players."}}, {"@type": "Question", "name": "Can I use FrameMint for free without purchasing Pro Lifetime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free version allows unlimited timestamp bookmarking, subtitle capture, auto-pause typing, 1-click Seek playback jumps, Study View previewing, and standard Markdown exports without time limits."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FrameMint", "operatingSystem": "Chrome, Edge", "applicationCategory": "ProductivityApplication", "url": "https://yowyow132.github.io/threadmint-pro/framemint/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-128.png" alt="FrameMint logo" width="32" height="32" class="brand-logo">
+        <span class="brand-name">FrameMint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">FrameMint Home</a>
+        <a href="./index.html">All Guides</a>
+        <a href="../../index.html">ThreadMint</a>
+        <a href="../../framemint-privacy.html">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-primary" href="https://chromewebstore.google.com/detail/amjmekkjgnkeibocphdmggbfpciccpgc" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-main">
+    <article class="guide-wrap">
+      <div class="guide-crumb">
+        <a href="../index.html">FrameMint Home</a>
+        <span>/</span>
+        <a href="./index.html">All Guides</a>
+      </div>
+
+      <header class="guide-hero">
+        <div class="kicker">OBSIDIAN WORKFLOW</div>
+        <h1>How to Take YouTube Timestamp Notes &amp; Export Local Obsidian ZIP Bundles</h1>
+        <p class="guide-lead">Most browser extensions save video notes with cloud-hosted thumbnail links that break or disappear once external servers change. FrameMint runs entirely locally in your browser to capture video timestamps, extract subtitles, and bundle your notes into genuine Obsidian ZIP packages. Each export includes complete Markdown files, YAML frontmatter, and local PNG screenshot assets linked via standard wikilinks.</p>
+      </header>
+
+      <div class="guide-shot">
+        <img src="../assets/shot-obsidian.png" alt="FrameMint Obsidian Local ZIP structure with YAML tags and binary screenshots" width="1280" height="800" loading="eager">
+      </div>
+
+        <section class="guide-section">
+          <h2>The Problem with Remote Image Links in Personal Knowledge Bases</h2>
+          <p>Many note-takers rely on web clippers or extensions that insert remote image URLs pointing to temporary third-party servers. Over time, CDN links expire, videos get updated or set to private, and your Obsidian knowledge base ends up filled with broken image placeholders.</p>
+          <p>FrameMint eliminates dependency on external servers by processing frames directly inside the browser. Pro users export a self-contained ZIP archive containing a structured Markdown file alongside an assets folder populated with binary PNG screenshots.</p>
+          <ul>
+            <li>Zero reliance on third-party image hosting or external cloud APIs.</li>
+            <li>Standard wikilink syntax (![[assets/filename.png]]) recognized natively by Obsidian.</li>
+            <li>Permanent offline archive preserved directly inside your local vault.</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>Distraction-Free Note Capture with Auto-Pause and Hotkeys</h2>
+          <p>Taking thorough technical notes during dense video lectures requires constant pausing and rewinding. FrameMint integrates an automatic pause feature that stops playback the instant you start typing in the side panel and resumes once your note entry is confirmed.</p>
+          <p>Using the Alt+Shift+S keyboard shortcut, you can instantly register a timestamped bookmark that captures the current video second alongside available closed captions. Clicking any timestamp in your list triggers a 1-click Seek jump to return immediately to that exact moment.</p>
+          <ul>
+            <li>Alt+Shift+S global hotkey to capture timestamps and live subtitles instantly.</li>
+            <li>Automatic playback pausing while typing notes, preventing missed explanations.</li>
+            <li>1-click Seek functionality to jump directly back to reference points in the video player.</li>
+          </ul>
+        </section>
+        <section class="guide-section">
+          <h2>Structured Markdown with YAML Frontmatter and Tagged Vault</h2>
+          <p>Obsidian users structure their vaults using frontmatter metadata to filter notes via Dataview or core search queries. FrameMint automatically generates YAML frontmatter containing the video title, source URL, author, capture date, and assigned tags.</p>
+          <p>Free users can copy or download clean, clickable Markdown notes with deep timestamp links indefinitely. Upgrading to the Pro Lifetime tier unlocks the full ZIP bundling engine, local screenshot rendering, and the Tagged Local Vault manager without monthly subscription fees.</p>
+          <ul>
+            <li>Clean YAML headers containing source URL, title, tags, and date metadata.</li>
+            <li>Direct compatibility with Obsidian Dataview and frontmatter indexing workflows.</li>
+            <li>One-time $5.99 Gumroad license for Pro features without ongoing SaaS recurring costs.</li>
+          </ul>
+        </section>
+
+      <section class="guide-section">
+        <h2>Step-by-step workflow</h2>
+        <ol class="guide-steps">
+          <li>Open a YouTube or educational video in Chrome or Edge and launch the FrameMint side panel.</li>
+          <li>Press Alt+Shift+S or click the timestamp button to capture notes with subtitles; playback automatically pauses while you type.</li>
+          <li>Review your timestamp list, add supplementary explanations or tags, and verify playback jumps using 1-click Seek.</li>
+          <li>Select Obsidian ZIP export in the export menu to download an archive containing your Markdown file and local PNG screenshot assets.</li>
+          <li>Extract the downloaded ZIP archive directly into your Obsidian vault folder to begin browsing linked notes and images.</li>
+        </ol>
+      </section>
+
+      <aside class="guide-cta">
+        <h2>Try FrameMint 100% locally in your browser</h2>
+        <p>Clickable video timestamp bookmarks, auto-pause while typing, clickable Markdown export, and Study View preview are free forever. Unlock Slide Auto-Snap, high-res frame captures, Obsidian Local ZIP bundles, Offline HTML, and Vector PDF once for $5.99.</p>
+        <div class="guide-cta-actions">
+          <a class="btn-primary" href="https://chromewebstore.google.com/detail/amjmekkjgnkeibocphdmggbfpciccpgc" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+          <a class="btn-secondary" href="https://yowtow.gumroad.com/l/framemint-pro" target="_blank" rel="noopener noreferrer">Get Pro Lifetime ($5.99)</a>
+          <a class="btn-ghost" href="../../index.html">ThreadMint</a>
+        </div>
+      </aside>
+
+      <section class="guide-section">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Do I need an Obsidian plugin or third-party server to use the exported files?</h3>
+            <p>No third-party plugins or servers are required. FrameMint exports standard Markdown files and relative PNG files using standard Obsidian wikilinks (![[assets/filename.png]]) that render natively out of the box.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens if a video stream restricts canvas frame extraction?</h3>
+            <p>FrameMint includes a captureVisibleTab crop fallback that automatically clips the visible player area when standard HTML5 canvas capture encounters cross-origin restrictions on DRM-free video players.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I use FrameMint for free without purchasing Pro Lifetime?</h3>
+            <p>Yes. The free version allows unlimited timestamp bookmarking, subtitle capture, auto-pause typing, 1-click Seek playback jumps, Study View previewing, and standard Markdown exports without time limits.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>More guides</h2>
+        <ul class="related-list">
+          <li><a href="./auto-capture-lecture-slides-video.html">How to Auto-Capture Lecture Slides from Udemy, Coursera &amp; YouTube Videos</a></li>
+          <li><a href="./bilibili-youtube-video-notes-pdf-html.html">Export Video Study Notes to Offline Single-File HTML &amp; Vector PDF</a></li>
+          <li><a href="./youtube-bilibili-obsidian-notes-zh.html">YouTube 與 Bilibili 教學影片時間戳截圖筆記：匯出本機 Obsidian 圖文 ZIP 完全指南</a></li>
+          <li><a href="./lecture-slide-auto-snap-zh.html">線上課程與大學錄播影片自動偵測投影片換頁截圖：100% 瀏覽器本機免雲端教學</a></li>
+          <li><a href="./youtube-video-notes-obsidian-ja.html">YouTube・Udemy 講義動画のタイムスタンプとスライドをローカル保存して Obsidian へ出力する完全手順</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
